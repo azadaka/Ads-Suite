@@ -1,0 +1,5159 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <title>ADS SUITE | Digital Growth &amp; Web Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: rgba(16, 23, 38, 0.94);
+      --bg-elevated: rgba(23, 33, 54, 0.96);
+      --border-soft: rgba(139, 92, 246, 0.28);
+      --purple-1: #7c3aed;
+      --purple-2: #9333ea;
+      --purple-3: #c026d3;
+      --emerald: #10b981;
+      --lime: #84cc16;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top right, #17153b 0%, #090d16 48%, #05070c 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Full Page Interactive Click Ripple */
+    .click-ripple {
+      position: fixed;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.42) 0%, rgba(34, 211, 238, 0.18) 55%, transparent 75%);
+      width: 130px;
+      height: 130px;
+      z-index: 9999;
+      animation: rippleWave 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rippleWave {
+      to {
+        transform: translate(-50%, -50%) scale(2.4);
+        opacity: 0;
+      }
+    }
+
+    .pushable {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .pushable:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(124, 58, 237, 0.24);
+        border-color: rgba(168, 85, 247, 0.52);
+      }
+    }
+
+    .pushable:active {
+      transform: scale(0.98);
+    }
+
+    /* Compact Smart Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 24, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.28);
+      padding: 9px 14px;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #4ade80, #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(124, 58, 237, 0.18));
+      border: 1px solid rgba(110, 231, 183, 0.36);
+      color: #a7f3d0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    /* Responsive Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: rgba(20, 28, 48, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.45);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.65), 0 0 12px rgba(132, 204, 22, 0.45);
+        border-color: #c084fc;
+      }
+      50% {
+        box-shadow: 0 0 0 4px rgba(168, 85, 247, 0), 0 0 18px rgba(192, 38, 211, 0.8);
+        border-color: #a3e635;
+      }
+    }
+
+    .nav-btn.order-glow {
+      animation: pulseGlow 1.9s infinite;
+      color: #f3e8ff;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(192, 38, 211, 0.32));
+    }
+
+    .nav-btn.order-glow.active {
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    .main-content {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: tabSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes tabSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+        .banner-slide-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .banner-text-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .banner-art-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 420px) {
+      .banner-art-box {
+        width: 74px;
+        height: 74px;
+        border-radius: 14px;
+      }
+    }
+
+        .banner-person-frame {
+      width: 82px;
+      height: 82px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+    }
+
+    @media (max-width: 420px) {
+      .banner-person-frame {
+        width: 68px;
+        height: 68px;
+        border-radius: 14px;
+      }
+    }
+
+    /* Two Tier Choice Cards inside Order Step 2 + Instant Payment Preview */
+    .order-tier-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 440px) {
+      .order-tier-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tier-choice-card {
+      background: rgba(11, 17, 30, 0.96);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tier-choice-card.active-basic {
+      border-color: #c084fc;
+      background: rgba(124, 58, 237, 0.16);
+      box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.28);
+    }
+
+    .tier-choice-card.active-standard {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
+    }
+
+    .tcc-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+
+    .tcc-price {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .tcc-meta {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+        /* Premium Hero Banners with Floating Tech/Agency Element Badges & Large Visual Frame */
+    .banner-slide {
+      min-width: 100%;
+      padding: 24px 18px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-1 {
+      background:
+        radial-gradient(circle at 82% 22%, rgba(16, 185, 129, 0.24), transparent 46%),
+        linear-gradient(125deg, #090d16 0%, #3b0764 52%, #10b981 135%);
+    }
+
+    .slide-2 {
+      background: linear-gradient(125deg, #071e26 0%, #0f766e 50%, #059669 100%);
+    }
+
+    .slide-3 {
+      background: linear-gradient(125deg, #160c2e 0%, #6d28d9 50%, #4338ca 100%);
+    }
+
+    .hero-float-chip {
+      position: absolute;
+      padding: 4px 9px;
+      border-radius: 10px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(192, 132, 252, 0.48);
+      color: #e9d5ff;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+      pointer-events: none;
+    }
+
+    .banner-slide h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.26;
+      color: #ffffff;
+      margin-bottom: 7px;
+      letter-spacing: -0.2px;
+    }
+
+    .banner-person-frame {
+      width: 118px;
+      height: 128px;
+      border-radius: 20px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.16), rgba(15, 23, 42, 0.95));
+      border: 2px solid rgba(216, 180, 254, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 14px;
+      flex-shrink: 0;
+      overflow: visible;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(168, 85, 247, 0.32);
+    }
+
+    .banner-slide-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 440px) {
+      .banner-person-frame {
+        width: 98px;
+        height: 112px;
+        border-radius: 16px;
+      }
+    }
+
+    .person-caption-pill {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      right: 6px;
+      background: rgba(9, 13, 22, 0.86);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      color: #6ee7b7;
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 2px 4px;
+      border-radius: 7px;
+    }
+
+    @media (max-width: 440px) {
+      .banner-slide h2 {
+        font-size: 1.18rem;
+      }
+      .banner-person-frame {
+        width: 92px;
+        height: 108px;
+        border-radius: 16px;
+      }
+    }
+
+    /* Top Moving Promotional Banner Carousel */
+    .banner-carousel {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(168, 85, 247, 0.45);
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(88, 28, 135, 0.32);
+    }
+
+    .banner-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .banner-slide {
+      min-width: 100%;
+      padding: 20px 18px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-orb {
+      position: absolute;
+      right: -24px;
+      top: -24px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .banner-slide h2 {
+      font-size: 1.24rem;
+      line-height: 1.32;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .banner-slide p {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+      max-width: 640px;
+    }
+
+    .banner-cta {
+      max-width: 320px;
+    }
+
+    .banner-dots {
+      position: absolute;
+      bottom: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .b-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .b-dot.active {
+      width: 22px;
+      background: #a3e635;
+    }
+
+    /* Primary & Secondary Buttons */
+    @keyframes smartShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 1px solid rgba(216, 180, 254, 0.5);
+      border-radius: 13px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(125deg, #7c3aed 0%, #9333ea 45%, #c026d3 100%);
+      background-size: 200% 200%;
+      animation: smartShimmer 4s ease infinite;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e9d5ff;
+      background: rgba(124, 58, 237, 0.18);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* Section Heading */
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #c084fc;
+      margin: 14px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      white-space: nowrap;
+    }
+
+    /* Single-Row Landscape Auto-Sliding Services */
+    .service-slider-wrap {
+      position: relative;
+    }
+
+    .service-row-slider {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 2px 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .service-row-slider::-webkit-scrollbar {
+      display: none;
+    }
+
+    .service-card-landscape {
+      flex: 0 0 85%;
+      min-width: 265px;
+      max-width: 340px;
+      scroll-snap-align: start;
+      background: linear-gradient(145deg, rgba(18, 26, 44, 0.96), rgba(12, 18, 32, 0.98));
+      border: 1.5px solid rgba(168, 85, 247, 0.34);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(9, 13, 22, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card-landscape::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #7c3aed, #ec4899, #10b981);
+    }
+
+    .srv-land-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .srv-icon-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(124, 58, 237, 0.24);
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .srv-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.25;
+    }
+
+    .srv-price {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .srv-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+        .srv-split-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .srv-detail-btn {
+      width: 100%;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e9d5ff;
+      background: rgba(23, 33, 54, 0.92);
+      cursor: pointer;
+    }
+
+    .srv-order-btn {
+      padding: 9px 10px;
+      font-size: 0.82rem;
+    }
+
+    .srv-order-btn {
+      width: 100%;
+      border: 1px solid rgba(216, 180, 254, 0.45);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(125deg, #7c3aed 0%, #9333ea 50%, #c026d3 100%);
+      cursor: pointer;
+    }
+
+    .srv-nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .srv-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .s-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      border: none;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+
+    .s-dot.active {
+      width: 20px;
+      background: #c084fc;
+    }
+
+    .srv-arrows {
+      display: flex;
+      gap: 6px;
+    }
+
+    .s-arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      background: rgba(23, 33, 54, 0.94);
+      color: #e9d5ff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Grand Happy New Year Mega Offer Banner */
+    .premium-offer-banner {
+      margin: 18px 0 16px;
+      padding: 20px 18px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at top right, rgba(250, 204, 21, 0.22), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.22), transparent 48%),
+        linear-gradient(135deg, #2e1065 0%, #701a75 48%, #0f172a 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 16px 34px rgba(88, 28, 135, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ny-top-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .p-offer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .ny-discount-tag {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.55);
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .p-offer-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.28;
+      margin-bottom: 7px;
+    }
+
+    .p-offer-desc {
+      font-size: 0.85rem;
+      color: #f1f5f9;
+      margin-bottom: 12px;
+      max-width: 720px;
+    }
+
+    .ny-perks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ny-perk-item {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fde68a;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+        /* Uniform Pricing & Packages Section (All 9 Services - Basic & Standard Cards) */
+    .pricing-section-wrap {
+      margin-top: 22px;
+    }
+
+    .pricing-service-selector {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .pricing-service-selector::-webkit-scrollbar {
+      display: none;
+    }
+
+    .p-tab-chip {
+      flex-shrink: 0;
+      background: rgba(16, 23, 38, 0.94);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .p-tab-chip.active {
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.38);
+    }
+
+    .pricing-active-header {
+      background: linear-gradient(145deg, rgba(22, 28, 48, 0.96), rgba(13, 19, 34, 0.98));
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pricing-pair-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .pricing-pair-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .uniform-price-card {
+      background: linear-gradient(155deg, rgba(18, 26, 44, 0.97), rgba(11, 17, 30, 0.99));
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .uniform-price-card.standard-card {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.14);
+    }
+
+    .uniform-price-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #7c3aed, #9333ea);
+    }
+
+    .uniform-price-card.standard-card::before {
+      background: linear-gradient(90deg, #10b981, #84cc16);
+    }
+
+    .upc-tier-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .upc-tier-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.22);
+      color: #d8b4fe;
+      border: 1px solid rgba(192, 132, 252, 0.4);
+    }
+
+    .standard-card .upc-tier-badge {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.48);
+    }
+
+    .upc-price {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+      margin: 4px 0 12px;
+    }
+
+    .standard-card .upc-price {
+      color: #34d399;
+    }
+
+    .upc-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .upc-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .upc-check {
+      color: #10b981;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Reviews Grid */
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .review-card {
+      background: linear-gradient(145deg, rgba(22, 28, 48, 0.94), rgba(14, 19, 34, 0.96));
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    .rev-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rev-user {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .rev-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rev-author {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #f8fafc;
+    }
+
+    .rev-role {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    .rev-stars {
+      color: #fbbf24;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+    }
+
+    .rev-text {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    /* 4-Step Progressive Order Form */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+            .order-live-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(16, 23, 38, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.36);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    .ols-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.22);
+      color: #e9d5ff;
+      font-weight: 700;
+    }
+
+    .ols-price-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      color: #6ee7b7;
+      font-weight: 800;
+    }
+
+    .current-step-banner {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(216, 180, 254, 0.42);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-progress-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .step-prog-pill {
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    .step-prog-pill.active {
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      border-color: #e9d5ff;
+      color: #ffffff;
+    }
+
+    .step-prog-pill.done {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+
+    .step-hidden-focus {
+      display: none !important;
+    }
+
+    .step-nav-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .step-back-btn {
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-box {
+      border-radius: 16px;
+      padding: 15px;
+      background: var(--bg-card);
+    }
+
+    .step-1 { border: 1.8px solid #10b981; }
+    .step-2 { border: 1.8px solid #22d3ee; }
+    .step-3 { border: 1.8px solid #f59e0b; }
+    .step-4 { border: 1.8px solid #e2136e; }
+
+    .step-locked {
+      display: none;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #f8fafc;
+    }
+
+    .step-pill {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #04120c;
+    }
+
+    .pill-1 { background: #10b981; }
+    .pill-2 { background: #22d3ee; }
+    .pill-3 { background: #f59e0b; }
+    .pill-4 { background: #fb7185; }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(8, 12, 22, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: #a855f7;
+    }
+
+        /* Polished Payment Section with bKash & Nagad Visual Cards */
+    .pay-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pay-card {
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 10px 8px;
+      background: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 96px;
+    }
+
+    .pay-card.selected-bkash {
+      border-color: #E2136E;
+      box-shadow: 0 0 0 3px rgba(226, 19, 110, 0.35);
+    }
+
+    .pay-card.selected-nagad {
+      border-color: #F6921E;
+      box-shadow: 0 0 0 3px rgba(246, 146, 30, 0.35);
+    }
+
+    /* Payment Cards */
+    .pay-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pay-card {
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 10px 8px;
+      background: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .pay-card.selected-bkash {
+      border-color: #E2136E;
+      box-shadow: 0 0 0 3px rgba(226, 19, 110, 0.35);
+    }
+
+    .pay-card.selected-nagad {
+      border-color: #F6921E;
+      box-shadow: 0 0 0 3px rgba(246, 146, 30, 0.35);
+    }
+
+    .pay-badge-txt {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .pay-number-box {
+      background: rgba(18, 25, 44, 0.96);
+      border: 1px dashed rgba(192, 132, 252, 0.55);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .copy-btn {
+      background: linear-gradient(135deg, #84cc16, #10b981);
+      color: #05160e;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Auth Switcher */
+    .auth-switch-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(10, 15, 28, 0.94);
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      margin-bottom: 14px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .auth-switch-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #94a3b8;
+      background: transparent;
+    }
+
+    .auth-switch-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      color: #ffffff;
+    }
+
+    .auth-link-row {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.83rem;
+      color: #94a3b8;
+    }
+
+    .auth-link-btn {
+      background: none;
+      border: none;
+      color: #c084fc;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    /* Cards & Order Status Badges */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .centered-box {
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .st-Pending { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .st-Processing { background: rgba(34, 211, 238, 0.18); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
+    .st-Completed { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.48); }
+    .st-Cancelled { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+
+    /* Work Demo & Final File Box */
+    .demo-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+    }
+
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .demo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 7px 12px;
+      border-radius: 9px;
+      text-decoration: none;
+    }
+
+    .final-file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 7px 12px;
+      border-radius: 9px;
+      text-decoration: none;
+    }
+
+    /* Admin Filter & Cards */
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .admin-orders-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-actions {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 80;
+    }
+
+    @keyframes roundPulseWA {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65), 0 8px 20px rgba(0, 0, 0, 0.45);
+      }
+      50% {
+        transform: translateY(-4px) scale(1.06);
+        box-shadow: 0 0 0 10px rgba(37, 211, 102, 0), 0 12px 24px rgba(37, 211, 102, 0.45);
+      }
+    }
+
+    .fab-round {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      animation: roundPulseWA 2.2s infinite ease-in-out;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.86);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #0f1629;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 420px;
+      padding: 18px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+        /* Auto-Moving Common Agency Ticker below Admin Section & Global Footer */
+    .admin-auto-ticker {
+      margin-top: 16px;
+      background: linear-gradient(135deg, rgba(16, 23, 38, 0.96), rgba(30, 27, 75, 0.94));
+      border: 1px solid rgba(192, 132, 252, 0.36);
+      border-radius: 14px;
+      padding: 10px 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .admin-ticker-track {
+      display: flex;
+      gap: 24px;
+      white-space: nowrap;
+      width: max-content;
+      animation: adminMarqueeMove 18s linear infinite;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e9d5ff;
+    }
+
+    @keyframes adminMarqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .common-agency-footer {
+      margin-top: 18px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: rgba(11, 17, 30, 0.92);
+      border-top: 1px solid rgba(139, 92, 246, 0.25);
+      text-align: center;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    .footer-copy {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      padding: 20px 10px 10px;
+    }
+
+    @media (min-width: 640px) {
+      .service-card-landscape {
+        flex: 0 0 46%;
+        max-width: 360px;
+      }
+      .review-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-btn {
+        font-size: 0.84rem;
+        padding: 9px 10px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .service-card-landscape {
+        flex: 0 0 31.8%;
+        max-width: 340px;
+      }
+      .review-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .order-grid {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: start;
+      }
+      .admin-orders-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+      /* Global Motion & Interactive Animation System for ADS SUITE */
+    @keyframes ambientDrift {
+      0% { background-position: 100% 0%; }
+      50% { background-position: 0% 100%; }
+      100% { background-position: 100% 0%; }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      60%, 100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
+    @keyframes gentlePopIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes subtleBorderGlow {
+      0%, 100% { border-color: rgba(168, 85, 247, 0.34); }
+      50% { border-color: rgba(16, 185, 129, 0.62); }
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #1e1854 0%, #090d16 48%, #05070c 100%);
+      background-size: 160% 160%;
+      animation: ambientDrift 14s ease-in-out infinite;
+    }
+
+    .brand-logo-wrap,
+    .banner-person-frame,
+    .srv-icon-pill,
+    .rev-avatar {
+      animation: floatBob 3.4s ease-in-out infinite;
+    }
+
+    .service-card-landscape,
+    .review-card,
+    .glass-card,
+    .step-box,
+    .premium-offer-banner {
+      animation: gentlePopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both, subtleBorderGlow 4.5s ease-in-out infinite;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .srv-order-btn,
+    .srv-detail-btn,
+    .copy-btn,
+    .demo-btn,
+    .final-file-btn,
+    .nav-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease, border-color 0.25s ease;
+    }
+
+    .btn-primary::after,
+    .srv-order-btn::after,
+    .banner-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover,
+    .srv-order-btn:hover,
+    .srv-detail-btn:hover,
+    .copy-btn:hover,
+    .demo-btn:hover,
+    .final-file-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 10px 24px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active,
+    .srv-order-btn:active,
+    .srv-detail-btn:active,
+    .copy-btn:active,
+    .demo-btn:active,
+    .final-file-btn:active {
+      transform: scale(0.96);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+      /* Corporate A4 Invoice & Pay Later Styling */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    .invoice-a4-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 12px;
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .inv-corp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #0046B8;
+      margin-bottom: 14px;
+    }
+
+    .inv-brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inv-logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: #0046B8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .inv-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+    }
+
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+    }
+
+    .inv-table th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 10px;
+    }
+
+    .inv-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      color: #1e293b;
+    }
+
+    .pay-later-box {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px dashed rgba(110, 231, 183, 0.65);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #invoice-print-target,
+      #invoice-print-target * {
+        visibility: visible;
+      }
+      #invoice-print-target {
+        position: fixed;
+        inset: 0;
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 12mm;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        z-index: 99999;
+      }
+    }
+
+      .mv-section-wrap {
+      margin: 18px 0 16px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(124, 58, 237, 0.22), transparent 50%),
+        linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(9, 13, 22, 0.98));
+      border: 1.5px solid rgba(168, 85, 247, 0.38);
+      box-shadow: 0 14px 30px rgba(9, 13, 22, 0.55);
+    }
+
+    .mv-hero-box {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .mv-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.38);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .mv-hero-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .mv-hero-sub {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 640px) {
+      .mv-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .mv-card {
+      background: rgba(18, 26, 44, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mv-card-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #c084fc;
+      letter-spacing: 0.4px;
+    }
+
+    .mv-card-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .mv-card-desc {
+      font-size: 0.81rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .mv-footer-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+
+      .hero-section-nav-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .hero-section-nav-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hsn-chip {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(16, 23, 38, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      color: #e9d5ff;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .hsn-chip:hover {
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .hero-main-headline {
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1.24;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .extra-sections-stack {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-block-card {
+      background: linear-gradient(145deg, rgba(18, 26, 44, 0.96), rgba(11, 17, 30, 0.98));
+      border: 1.5px solid rgba(168, 85, 247, 0.32);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .sbc-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+    }
+
+    .sbc-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .sbc-copy {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .sbc-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .sbc-two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-main-headline {
+        font-size: 1.72rem;
+      }
+    }
+
+      .main-nav-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .main-nav-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .main-nav-row .nav-btn {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+    }
+
+    .footer-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .footer-row-link {
+      background: rgba(20, 28, 48, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      color: #e9d5ff;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-row-link:hover {
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .brand-name-only-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #c084fc;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+      .compact-faq-bar {
+      margin-top: 14px;
+      background: rgba(16, 23, 38, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .compact-faq-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .faq-q-btn {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .faq-q-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .faq-answer-drawer {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(9, 13, 22, 0.92);
+      border-left: 3px solid #a855f7;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .faq-answer-drawer.open {
+      display: block;
+    }
+
+      .banner-slide-inner {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .banner-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .banner-slide p {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .banner-cta {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .compact-faq-bar {
+      text-align: center;
+    }
+
+    .compact-faq-pills {
+      justify-content: center;
+    }
+
+    .faq-questions-list {
+      display: none;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .faq-questions-list.open {
+      display: block;
+    }
+
+    .faq-item-row {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      font-size: 0.78rem;
+    }
+
+    .faq-item-q {
+      font-weight: 800;
+      color: #e9d5ff;
+      cursor: pointer;
+    }
+
+    .faq-item-a {
+      display: none;
+      margin-top: 5px;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+    }
+
+    .faq-item-a.open {
+      display: block;
+    }
+
+      .banner-slide-inner {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      gap: 12px;
+    }
+
+    .banner-text-col {
+      display: block;
+      align-items: stretch;
+      text-align: left;
+      max-width: none;
+      margin: 0;
+    }
+
+    .banner-slide p {
+      text-align: left;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .banner-cta {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .sec-title {
+      justify-content: center;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    .live-work-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+      text-align: center;
+    }
+
+    .lws-card {
+      background: linear-gradient(145deg, rgba(18, 26, 44, 0.96), rgba(11, 17, 30, 0.98));
+      border: 1.5px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 10px 8px;
+    }
+
+    .lws-num {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .lws-lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .trust-why-box {
+      background: linear-gradient(145deg, rgba(18, 26, 44, 0.96), rgba(11, 17, 30, 0.98));
+      border: 1.5px solid rgba(16, 185, 129, 0.36);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 14px 0 16px;
+      text-align: center;
+    }
+
+    .trust-why-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-bottom: 6px;
+    }
+
+    .trust-why-text {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .review-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .review-card {
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .rev-head {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .rev-user {
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rev-text {
+      font-size: 0.74rem;
+      line-height: 1.38;
+    }
+
+    @media (max-width: 480px) {
+      .review-card {
+        padding: 8px 6px;
+      }
+      .rev-author {
+        font-size: 0.78rem;
+      }
+      .rev-role {
+        font-size: 0.64rem;
+      }
+      .rev-stars {
+        font-size: 0.72rem;
+      }
+      .rev-text {
+        font-size: 0.68rem;
+      }
+    }
+
+      .main-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding-bottom: 2px;
+    }
+
+    .main-nav-row .nav-btn {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      font-size: 0.74rem;
+    }
+
+    .order-standout-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+      color: #090d16 !important;
+      border: 1.5px solid #fde047 !important;
+      font-weight: 800 !important;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.42) !important;
+    }
+
+    .order-standout-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .bottom-single-banner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 60%, #0f172a 100%);
+      border: 1.5px solid rgba(192, 132, 252, 0.48);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .bsb-copy {
+      flex: 1 1 220px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+      .main-nav-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .main-nav-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .main-nav-row .nav-btn {
+      flex: 1 1 0;
+      min-width: fit-content;
+      padding: 7px 9px;
+      font-size: 0.73rem;
+      text-align: center;
+    }
+
+      /* Thin Top Auto-Scrolling Offer & Important Message Bar */
+    .top-thin-notice-bar {
+      width: 100%;
+      background: linear-gradient(90deg, #4c1d95 0%, #be185d 50%, #0f766e 100%);
+      border-bottom: 1px solid rgba(253, 224, 71, 0.45);
+      padding: 4px 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 60;
+    }
+
+    .top-thin-track {
+      display: flex;
+      gap: 32px;
+      white-space: nowrap;
+      width: max-content;
+      animation: thinNoticeScroll 20s linear infinite;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fef08a;
+      letter-spacing: 0.2px;
+    }
+
+    .top-thin-notice-bar:hover .top-thin-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes thinNoticeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Mobile-First Auto-Fit All Header Menu Buttons Together Without Cutting Off */
+    .main-nav-row {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      width: 100%;
+      overflow: visible !important;
+      padding-bottom: 2px;
+    }
+
+    @media (min-width: 680px) {
+      .main-nav-row {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 6px;
+      }
+    }
+
+    .main-nav-row .nav-btn {
+      width: 100%;
+      min-width: 0 !important;
+      padding: 6px 3px !important;
+      font-size: 0.69rem !important;
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 680px) {
+      .main-nav-row .nav-btn {
+        font-size: 0.76rem !important;
+        padding: 7px 6px !important;
+      }
+    }
+
+    .banner-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+      .banner-slide-inner {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      text-align: left !important;
+      gap: 14px !important;
+    }
+
+    .banner-text-col {
+      flex: 1 1 50% !important;
+      min-width: 0;
+      text-align: left !important;
+    }
+
+    .banner-right-half {
+      flex: 1 1 50% !important;
+      max-width: 50% !important;
+      min-height: 156px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.85), rgba(30, 27, 75, 0.72));
+      border: 1.5px solid rgba(216, 180, 254, 0.45);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    @media (max-width: 600px) {
+      .banner-slide-inner {
+        flex-direction: column !important;
+        text-align: center !important;
+      }
+      .banner-text-col,
+      .banner-right-half {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        width: 100%;
+        text-align: center !important;
+      }
+      .banner-slide p {
+        text-align: center !important;
+      }
+      .banner-cta {
+        margin: 0 auto !important;
+      }
+    }
+
+    .work-mini-preview-bar {
+      width: 100%;
+      background: rgba(9, 13, 22, 0.88);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      border-radius: 10px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+
+      .banner-slide {
+      padding: 0 !important;
+    }
+
+    .banner-slide-inner {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: stretch !important;
+      justify-content: space-between !important;
+      gap: 0 !important;
+      min-height: 225px;
+    }
+
+    .banner-text-col {
+      flex: 1 1 52% !important;
+      max-width: 52% !important;
+      padding: 22px 16px 32px 20px;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      text-align: left !important;
+      z-index: 3;
+    }
+
+    .banner-right-half {
+      flex: 1 1 48% !important;
+      max-width: 48% !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+      position: relative;
+      overflow: hidden;
+      min-height: 225px;
+    }
+
+    .banner-right-half img.pro-work-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .banner-right-half::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.62) 0%, rgba(15, 23, 42, 0.08) 38%, rgba(15, 23, 42, 0.18) 100%);
+      pointer-events: none;
+    }
+
+    .banner-live-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 4;
+      background: rgba(9, 13, 22, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(110, 231, 183, 0.5);
+      color: #a7f3d0;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    @media (max-width: 600px) {
+      .banner-slide-inner {
+        flex-direction: column !important;
+        min-height: auto;
+      }
+      .banner-text-col {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        padding: 18px 16px 14px;
+        text-align: center !important;
+        align-items: center !important;
+      }
+      .banner-right-half {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        width: 100%;
+        min-height: 175px;
+        max-height: 195px;
+        border-left: none !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+      }
+      .banner-right-half::after {
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.48) 0%, rgba(15, 23, 42, 0.05) 40%, rgba(15, 23, 42, 0.25) 100%);
+      }
+      .banner-dots {
+        bottom: 8px;
+      }
+    }
+
+      @keyframes screenPulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.35)); }
+      50% { filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.7)); }
+    }
+
+    @keyframes handTypeLeft {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-2deg); }
+    }
+
+    @keyframes handTypeRight {
+      0%, 100% { transform: translateY(-2px) rotate(1.5deg); }
+      50% { transform: translateY(1px) rotate(-1.5deg); }
+    }
+
+    @keyframes headNodWork {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(2px); }
+    }
+
+    @keyframes barGrowAnim {
+      0%, 100% { transform: scaleY(0.75); }
+      50% { transform: scaleY(1.12); }
+    }
+
+    @keyframes dataSlideLine {
+      0% { opacity: 0.45; transform: translateX(0px); }
+      50% { opacity: 1; transform: translateX(4px); }
+      100% { opacity: 0.45; transform: translateX(0px); }
+    }
+
+    .anim-monitor-glow {
+      animation: screenPulseGlow 2.8s ease-in-out infinite;
+    }
+
+    .anim-arm-left {
+      transform-origin: 54px 72px;
+      animation: handTypeLeft 0.55s ease-in-out infinite;
+    }
+
+    .anim-arm-right {
+      transform-origin: 82px 72px;
+      animation: handTypeRight 0.55s ease-in-out infinite;
+    }
+
+    .anim-worker-head {
+      animation: headNodWork 2.4s ease-in-out infinite;
+    }
+
+    .anim-chart-bar {
+      transform-origin: bottom;
+      animation: barGrowAnim 1.8s ease-in-out infinite;
+    }
+
+    .anim-code-line {
+      animation: dataSlideLine 2.1s ease-in-out infinite;
+    }
+
+    .banner-right-half {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: radial-gradient(circle at 60% 35%, rgba(124, 58, 237, 0.28), rgba(15, 23, 42, 0.94)) !important;
+      padding: 12px 10px 30px !important;
+    }
+
+    .banner-right-half::after {
+      display: none !important;
+    }
+
+      @keyframes gradientFlowShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .banner-right-half {
+      background: linear-gradient(135deg, #1e1b4b, #6d28d9, #0f766e, #be185d) !important;
+      background-size: 320% 320% !important;
+      animation: gradientFlowShift 7s ease-in-out infinite !important;
+    }
+
+    .slide-1 .banner-right-half {
+      background: rgba(9, 13, 30, 0.48) !important;
+      border-color: rgba(125, 211, 252, 0.42) !important;
+    }
+    .slide-2 .banner-right-half {
+      background: rgba(6, 32, 36, 0.48) !important;
+      border-color: rgba(110, 231, 183, 0.42) !important;
+    }
+    .slide-3 .banner-right-half {
+      background: rgba(20, 12, 46, 0.48) !important;
+      border-color: rgba(196, 181, 253, 0.42) !important;
+    }
+
+    .banner-live-badge {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.88), rgba(88, 28, 135, 0.88), rgba(6, 78, 59, 0.88)) !important;
+      background-size: 240% 240% !important;
+      animation: gradientFlowShift 5s ease infinite !important;
+      border-color: rgba(253, 224, 71, 0.55) !important;
+      color: #fef08a !important;
+    }
+
+      @keyframes missionGradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes wordCycleUp {
+      0%, 28% { opacity: 1; transform: translateY(0px) scale(1); }
+      33%, 95% { opacity: 0; transform: translateY(-10px) scale(0.96); }
+      100% { opacity: 0; transform: translateY(10px) scale(0.96); }
+    }
+
+    @keyframes missionPulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.45), 0 12px 28px rgba(0, 0, 0, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(192, 132, 252, 0), 0 16px 34px rgba(16, 185, 129, 0.25); }
+    }
+
+    .banner-slide {
+      padding: 22px 20px 34px !important;
+      background-size: 260% 260% !important;
+      animation: missionGradientFlow 9s ease-in-out infinite !important;
+    }
+
+    .banner-slide-inner {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+      min-height: 170px !important;
+      position: relative;
+      z-index: 2;
+    }
+
+    .banner-text-col {
+      flex: 1 1 58% !important;
+      max-width: 58% !important;
+      padding: 0 !important;
+      text-align: left !important;
+    }
+
+    .banner-right-half {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      max-width: 44% !important;
+      min-height: auto !important;
+      padding: 10px 12px !important;
+      border-radius: 18px !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      background: rgba(9, 13, 22, 0.52) !important;
+      backdrop-filter: blur(10px);
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 10px !important;
+      overflow: visible !important;
+      animation: missionPulseRing 3.6s ease-in-out infinite !important;
+    }
+
+    .banner-right-half::after,
+    .banner-live-badge {
+      display: none !important;
+    }
+
+    .mission-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      min-width: 128px;
+    }
+
+    @keyframes cartoon3dBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-1.5deg); }
+    }
+
+    @keyframes cartoon3dType {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    .cartoon-3d-wrap {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(124, 58, 237, 0.35), rgba(16, 185, 129, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
+      animation: cartoon3dBob 2.8s ease-in-out infinite;
+    }
+
+    .cartoon-3d-hand {
+      animation: cartoon3dType 0.55s ease-in-out infinite;
+    }
+
+    .mission-kicker {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fde047;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mission-word-stage {
+      position: relative;
+      height: 34px;
+      min-width: 158px;
+      display: flex;
+      align-items: center;
+    }
+
+    .mission-live-word {
+      position: absolute;
+      left: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      white-space: nowrap;
+      opacity: 0;
+      animation: wordCycleUp 9s ease-in-out infinite;
+    }
+
+    .mission-live-word.w1 { animation-delay: 0s; color: #ffffff; }
+    .mission-live-word.w2 { animation-delay: 3s; color: #f8fafc; }
+    .mission-live-word.w3 { animation-delay: 6s; color: #fef08a; }
+
+    .mission-sub-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 6px;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .banner-slide-inner {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 12px !important;
+      }
+      .banner-text-col {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        text-align: center !important;
+        align-items: center !important;
+      }
+      .banner-slide p {
+        text-align: center !important;
+      }
+      .banner-cta {
+        margin: 0 auto !important;
+      }
+      .banner-right-half {
+        max-width: 100% !important;
+        width: 100%;
+        justify-content: center !important;
+        text-align: left !important;
+      }
+      .mission-word-stage {
+        width: 100%;
+        justify-content: center;
+      }
+      .mission-live-word {
+        left: 0;
+        right: 0;
+        text-align: center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand-row">
+          <div class="brand-left" onclick="goToView('home')" style="cursor:pointer;">
+            <div class="brand-logo-wrap" style="background:#0046B8; border:1.5px solid rgba(255,255,255,0.28); padding:4px; flex-direction:column; gap:1px;">
+              <svg width="24" height="18" viewBox="0 0 100 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 62L46 14C50 8 58 8 62 14L86 56C89 61 85 66 79 66H69C65 66 62 64 60 60L48 38L34 62C32 65 29 66 25 66H21C18 66 16 64 18 62Z" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" fill="none"/>
+                <path d="M28 58L47 26L56 42L44 62H31" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <span style="font-family:'Plus Jakarta Sans',sans-serif; font-size:0.42rem; font-weight:800; letter-spacing:0.6px; color:#FFFFFF; line-height:1;">ADS SUITE</span>
+            </div>
+            <div>
+              <div class="brand-title">ADS SUITE</div>
+              <div class="brand-sub">Digital Growth &amp; Web Agency</div>
+            </div>
+          </div>
+          <div class="header-status-chip">
+            <span class="status-dot-live"></span>
+            <span>24/7 Agency Hub</span>
+          </div>
+        </div>
+
+        <nav class="main-nav-row" aria-label="Main Navigation">
+          <button type="button" class="nav-btn active" data-nav="home" onclick="goToView('home')">Home</button>
+          <button type="button" class="nav-btn" data-nav="service" onclick="goToView('service')">Service</button>
+          <button type="button" class="nav-btn" data-nav="portfolio" onclick="goToView('portfolio')">Portfolio</button>
+          <button type="button" class="nav-btn" data-nav="contact" onclick="goToView('contact')">Contact</button>
+          <button type="button" class="nav-btn" data-nav="tracking" onclick="goToView('tracking')">Tracking</button>
+          <button type="button" class="nav-btn" data-nav="login" onclick="goToView('login')">Login</button>
+          <button type="button" class="nav-btn" data-nav="admin" onclick="goToView('admin')">Admin</button>
+          <button type="button" class="nav-btn order-standout-btn" data-tab="order" onclick="goToView('order')">🚀 অর্ডার</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: SERVICES + BANNER + HAPPY NEW YEAR MEGA OFFER + REVIEWS -->
+      <section id="tab-services" class="tab-section active">
+                <div class="banner-carousel pushable" id="sec-hero">
+          <div class="banner-track" id="banner-track">
+            <!-- Slide 1 -->
+            <div class="banner-slide slide-1">
+              <div class="banner-orb"></div>
+              <span class="hero-float-chip" style="top:10px; right:14px;">META ADS • ROI</span>
+              <span class="hero-float-chip" style="bottom:26px; right:136px; border-color:rgba(74,222,128,0.5); color:#86efac;">★ Verified</span>
+              <div class="banner-slide-inner">
+                <div class="banner-text-col">
+                  <span class="banner-tag">🔥 সুপার সাশ্রয়ী বুস্টিং</span>
+                  <h2 class="hero-main-headline">Grow Your Business with Smarter Digital Solutions</h2>
+                  <p>সঠিক কাস্টমার টার্গেটিং, সহজ পেমেন্ট ও প্রাইভেট ড্যাশবোর্ডে কাজের লাইভ ডেমো।</p>
+                  <button type="button" class="btn-primary banner-cta order-standout-btn" onclick="switchTab('order')">এখনই অর্ডার শুরু করুন →</button>
+                </div>
+                <div class="banner-right-half" aria-label="Animated Digital Marketer Working on Computer">
+                  <div class="cartoon-3d-wrap" aria-hidden="true">
+                    <svg width="62" height="62" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <radialGradient id="c3dFace_s1" cx="35%" cy="30%" r="70%">
+                          <stop offset="0%" stop-color="#FFE8D1"/>
+                          <stop offset="65%" stop-color="#FDBA74"/>
+                          <stop offset="100%" stop-color="#C2410C"/>
+                        </radialGradient>
+                        <linearGradient id="c3dHoodie_s1" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#A855F7"/>
+                          <stop offset="100%" stop-color="#581C87"/>
+                        </linearGradient>
+                        <linearGradient id="c3dScreen_s1" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#34D399"/>
+                          <stop offset="100%" stop-color="#60A5FA"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M12 64C12 46 22 37 35 37C48 37 58 46 58 64H12Z" fill="url(#c3dHoodie_s1)"/>
+                      <circle cx="35" cy="24" r="13" fill="url(#c3dFace_s1)"/>
+                      <path d="M22 22C22 12 28 7 35 7C42 7 48 12 48 22C42 16 38 14 35 14C32 14 28 16 22 22Z" fill="#1E1B4B"/>
+                      <circle cx="31" cy="25" r="2" fill="#0F172A"/>
+                      <circle cx="39" cy="25" r="2" fill="#0F172A"/>
+                      <path d="M32 30C34 32 36.5 32 38.5 30" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+                      <rect x="38" y="42" width="32" height="21" rx="3.5" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.6"/>
+                      <rect x="41" y="45" width="26" height="15" rx="2" fill="url(#c3dScreen_s1)"/>
+                      <rect x="28" y="63" width="46" height="5" rx="2.5" fill="#CBD5E1"/>
+                      <circle class="cartoon-3d-hand" cx="44" cy="60" r="4" fill="url(#c3dFace_s1)"/>
+                    </svg>
+                  </div>
+                  <div class="mission-text-col"><span class="mission-kicker">⚡ MISSION 01 • GROWTH</span>
+                  <div class="mission-word-stage">
+                    <span class="mission-live-word w1">লাইভ রিচ বাড়ছে</span>
+                    <span class="mission-live-word w2">সেলস ক্যাম্পেইন</span>
+                    <span class="mission-live-word w3">স্মার্ট টার্গেটিং</span>
+                  </div>
+                  <div class="mission-sub-tag">Facebook & Instagram Ads • ROI Focus</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="banner-slide slide-2">
+              <div class="banner-orb"></div>
+              <span class="hero-float-chip" style="top:10px; right:14px; border-color:rgba(34,211,238,0.55); color:#67e8f9;">UI/UX • WEB</span>
+              <span class="hero-float-chip" style="bottom:26px; right:136px;">⚡ Fast Delivery</span>
+              <div class="banner-slide-inner">
+                <div class="banner-text-col">
+                  <span class="banner-tag">🌐 ক্রিয়েটিভ ডিজাইন ও পেজ সেটআপ</span>
+                  <h2>প্রফেশনাল গ্রাফিক ডিজাইন, পেজ সেটআপ ও ল্যান্ডিং পেজ সলিউশন</h2>
+                  <p>আপনার ব্র্যান্ডের জন্য প্রিমিয়াম ভিজ্যুয়াল ডিজাইন ও মোবাইল-ফার্স্ট ওয়েব সমাধান।</p>
+                  <button type="button" class="btn-primary banner-cta order-standout-btn" onclick="switchTab('order')">প্যাকেজ দেখুন ও অর্ডার দিন →</button>
+                </div>
+                <div class="banner-right-half" aria-label="Animated Web & UI Designer Working on Computer">
+                  <div class="cartoon-3d-wrap" aria-hidden="true">
+                    <svg width="62" height="62" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <radialGradient id="c3dFace_s2" cx="35%" cy="30%" r="70%">
+                          <stop offset="0%" stop-color="#FFE8D1"/>
+                          <stop offset="65%" stop-color="#FDBA74"/>
+                          <stop offset="100%" stop-color="#C2410C"/>
+                        </radialGradient>
+                        <linearGradient id="c3dHoodie_s2" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#A855F7"/>
+                          <stop offset="100%" stop-color="#581C87"/>
+                        </linearGradient>
+                        <linearGradient id="c3dScreen_s2" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#34D399"/>
+                          <stop offset="100%" stop-color="#60A5FA"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M12 64C12 46 22 37 35 37C48 37 58 46 58 64H12Z" fill="url(#c3dHoodie_s2)"/>
+                      <circle cx="35" cy="24" r="13" fill="url(#c3dFace_s2)"/>
+                      <path d="M22 22C22 12 28 7 35 7C42 7 48 12 48 22C42 16 38 14 35 14C32 14 28 16 22 22Z" fill="#1E1B4B"/>
+                      <circle cx="31" cy="25" r="2" fill="#0F172A"/>
+                      <circle cx="39" cy="25" r="2" fill="#0F172A"/>
+                      <path d="M32 30C34 32 36.5 32 38.5 30" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+                      <rect x="38" y="42" width="32" height="21" rx="3.5" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.6"/>
+                      <rect x="41" y="45" width="26" height="15" rx="2" fill="url(#c3dScreen_s2)"/>
+                      <rect x="28" y="63" width="46" height="5" rx="2.5" fill="#CBD5E1"/>
+                      <circle class="cartoon-3d-hand" cx="44" cy="60" r="4" fill="url(#c3dFace_s2)"/>
+                    </svg>
+                  </div>
+                  <div class="mission-text-col"><span class="mission-kicker">⚡ MISSION 02 • CREATIVE</span>
+                  <div class="mission-word-stage">
+                    <span class="mission-live-word w1">ল্যান্ডিং পেজ</span>
+                    <span class="mission-live-word w2">ব্র্যান্ড ডিজাইন</span>
+                    <span class="mission-live-word w3">পেজ অপ্টিমাইজ</span>
+                  </div>
+                  <div class="mission-sub-tag">Modern UI • Fast Mobile Experience</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="banner-slide slide-3">
+              <div class="banner-orb"></div>
+              <span class="hero-float-chip" style="top:10px; right:14px; border-color:rgba(244,114,182,0.55); color:#fbcfe8;">bKash • Nagad</span>
+              <span class="hero-float-chip" style="bottom:26px; right:136px;">🔒 100% Private</span>
+              <div class="banner-slide-inner">
+                <div class="banner-text-col">
+                  <span class="banner-tag">💳 সহজ পেমেন্ট ও প্রাইভেট ড্যাশবোর্ড</span>
+                  <h2>bKash ও Nagad পেমেন্ট করে দেখুন কাজের লাইভ ডেমো ও ফাইনাল ফাইল</h2>
+                  <p>অর্ডার করার পর লগইন করে কাজের অগ্রগতি, ডেমো ও ফাইনাল ফাইল ডাউনলোড করুন।</p>
+                  <button type="button" class="btn-primary banner-cta order-standout-btn" onclick="switchTab('tracking')">আমার কাজের ডেমো দেখুন →</button>
+                </div>
+                <div class="banner-right-half" aria-label="Animated Project Delivery Specialist Working on Computer">
+                  <div class="cartoon-3d-wrap" aria-hidden="true">
+                    <svg width="62" height="62" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <radialGradient id="c3dFace_s3" cx="35%" cy="30%" r="70%">
+                          <stop offset="0%" stop-color="#FFE8D1"/>
+                          <stop offset="65%" stop-color="#FDBA74"/>
+                          <stop offset="100%" stop-color="#C2410C"/>
+                        </radialGradient>
+                        <linearGradient id="c3dHoodie_s3" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#A855F7"/>
+                          <stop offset="100%" stop-color="#581C87"/>
+                        </linearGradient>
+                        <linearGradient id="c3dScreen_s3" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#34D399"/>
+                          <stop offset="100%" stop-color="#60A5FA"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M12 64C12 46 22 37 35 37C48 37 58 46 58 64H12Z" fill="url(#c3dHoodie_s3)"/>
+                      <circle cx="35" cy="24" r="13" fill="url(#c3dFace_s3)"/>
+                      <path d="M22 22C22 12 28 7 35 7C42 7 48 12 48 22C42 16 38 14 35 14C32 14 28 16 22 22Z" fill="#1E1B4B"/>
+                      <circle cx="31" cy="25" r="2" fill="#0F172A"/>
+                      <circle cx="39" cy="25" r="2" fill="#0F172A"/>
+                      <path d="M32 30C34 32 36.5 32 38.5 30" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+                      <rect x="38" y="42" width="32" height="21" rx="3.5" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.6"/>
+                      <rect x="41" y="45" width="26" height="15" rx="2" fill="url(#c3dScreen_s3)"/>
+                      <rect x="28" y="63" width="46" height="5" rx="2.5" fill="#CBD5E1"/>
+                      <circle class="cartoon-3d-hand" cx="44" cy="60" r="4" fill="url(#c3dFace_s3)"/>
+                    </svg>
+                  </div>
+                  <div class="mission-text-col"><span class="mission-kicker">⚡ MISSION 03 • DELIVERY</span>
+                  <div class="mission-word-stage">
+                    <span class="mission-live-word w1">লাইভ ডেমো</span>
+                    <span class="mission-live-word w2">ফাইনাল ফাইল</span>
+                    <span class="mission-live-word w3">সহজ পেমেন্ট</span>
+                  </div>
+                  <div class="mission-sub-tag">bKash • Nagad • Pay Later • 24/7 Hub</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="banner-dots" id="banner-dots">
+            <button type="button" class="b-dot active" aria-label="Slide 1" onclick="goBanner(0)"></button>
+            <button type="button" class="b-dot" aria-label="Slide 2" onclick="goBanner(1)"></button>
+            <button type="button" class="b-dot" aria-label="Slide 3" onclick="goBanner(2)"></button>
+          </div>
+        </div>
+
+        <div class="live-work-strip" id="live-client-work-stats">
+          <div class="lws-card pushable">
+            <div class="lws-num" style="color:#fbbf24;" id="stat-pending-count">১২</div>
+            <div class="lws-lbl">Pending কাজ</div>
+          </div>
+          <div class="lws-card pushable">
+            <div class="lws-num" style="color:#67e8f9;" id="stat-processing-count">২৮</div>
+            <div class="lws-lbl">চলমান কাজ</div>
+          </div>
+          <div class="lws-card pushable">
+            <div class="lws-num" style="color:#6ee7b7;" id="stat-completed-count">২৪৮</div>
+            <div class="lws-lbl">Completed কাজ</div>
+          </div>
+        </div>
+
+        <div class="sec-title" id="sec-services">
+          <span>Our Services — সাশ্রয়ী প্রিমিয়াম সার্ভিসসমূহ</span>
+        </div>
+
+        <div class="service-slider-wrap">
+          <div class="service-row-slider" id="service-list"></div>
+          <div class="srv-nav-controls">
+            <div class="srv-dots" id="service-dots"></div>
+            <div class="srv-arrows">
+              <button type="button" class="s-arrow-btn" aria-label="Previous Service" onclick="slideServiceBy(-1)">‹</button>
+              <button type="button" class="s-arrow-btn" aria-label="Next Service" onclick="slideServiceBy(1)">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-why-box pushable">
+          <div class="trust-why-title">কেন আমাদের এখানেই মানুষ কাজ করবে?</div>
+          <p class="trust-why-text">
+            স্বচ্ছ প্রাইসিং, সময়মতো ডেলিভারি, প্রাইভেট ড্যাশবোর্ডে কাজের লাইভ ডেমো ও ফাইনাল ফাইল, সহজ bKash/Nagad ও Pay Later সুবিধা এবং সরাসরি সাপোর্টের কারণে ক্লায়েন্টরা আমাদের ওপর আস্থা রাখে।
+          </p>
+        </div>
+
+        <div class="sec-title" id="sec-testimonials">
+          <span>ক্লায়েন্ট রিভিউ</span>
+        </div>
+
+        <div class="review-grid">
+          <div class="review-card pushable">
+            <div class="rev-head">
+              <div class="rev-user">
+                <div class="rev-avatar">রা</div>
+                <div>
+                  <div class="rev-author">রাফিউল ইসলাম</div>
+                  <div class="rev-role">আরবান ফ্যাশন</div>
+                </div>
+              </div>
+              <div class="rev-stars">★★★★★</div>
+            </div>
+            <p class="rev-text">"বুস্টিংয়ের পর মেসেজ ৩ গুণ বেড়েছে এবং লাইভ ডেমো পেয়েছি।"</p>
+          </div>
+
+          <div class="review-card pushable">
+            <div class="rev-head">
+              <div class="rev-user">
+                <div class="rev-avatar" style="background:linear-gradient(135deg,#059669,#0284c7);">তান</div>
+                <div>
+                  <div class="rev-author">তানজিলা আক্তার</div>
+                  <div class="rev-role">অর্গানিক কেয়ার</div>
+                </div>
+              </div>
+              <div class="rev-stars">★★★★★</div>
+            </div>
+            <p class="rev-text">"ল্যান্ডিং পেজ ও ব্যানার খুব দ্রুত ও সুন্দরভাবে ডেলিভারি দিয়েছে।"</p>
+          </div>
+
+          <div class="review-card pushable">
+            <div class="rev-head">
+              <div class="rev-user">
+                <div class="rev-avatar" style="background:linear-gradient(135deg,#d97706,#dc2626);">মে</div>
+                <div>
+                  <div class="rev-author">মেহেদী হাসান</div>
+                  <div class="rev-role">স্মার্ট গ্যাজেট</div>
+                </div>
+              </div>
+              <div class="rev-stars">★★★★★</div>
+            </div>
+            <p class="rev-text">"কাজের আপডেট ও সাপোর্ট খুবই নির্ভরযোগ্য ও প্রফেশনাল।"</p>
+          </div>
+        </div>
+
+        <div id="sec-pricing" style="height:0;overflow:hidden;"></div>
+        <div id="sec-portfolio" style="height:0;overflow:hidden;"></div>
+        <div id="sec-about" style="height:0;overflow:hidden;"></div>
+        <div id="sec-process" style="height:0;overflow:hidden;"></div>
+        <div id="sec-blog" style="height:0;overflow:hidden;"></div>
+        <div id="sec-faq" style="height:0;overflow:hidden;"></div>
+        <div id="sec-contact" style="height:0;overflow:hidden;"></div>
+        <div class="bottom-single-banner pushable" id="page-last-ad-section">
+          <div class="bsb-copy">📣 আমাদের অ্যাড ও গ্রোথ সলিউশন — Facebook, Instagram ও Google Ads-এ সঠিক কাস্টমারের কাছে পৌঁছান</div>
+          <button type="button" class="btn-primary order-standout-btn" style="max-width:210px; padding:9px 14px; font-size:0.84rem;" onclick="goToView('order')">অ্যাড / সার্ভিস নিন →</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: 4-STEP PROGRESSIVE ORDER FORM -->
+      <section id="tab-order" class="tab-section">
+        <div class="sec-title">
+          <span>স্মার্ট অর্ডার ফর্ম (৪ ধাপ)</span>
+          <span style="font-size:0.78rem; color:#94a3b8;">ধাপে ধাপে পূরণ করুন</span>
+        </div>
+
+                <div class="order-live-summary-bar" id="order-live-summary">
+          <span class="ols-chip" id="ols-service-text">সার্ভিস: বাছাই করুন</span>
+          <span class="ols-chip" id="ols-pkg-text">প্যাকেজ: Basic</span>
+          <span class="ols-price-tag" id="ols-amount-text">৳৫০০</span>
+        </div>
+
+        <div class="current-step-banner" id="current-step-banner">
+          <span id="csb-label">বর্তমান ধাপ: ধাপ ১ (সার্ভিস নির্বাচন)</span>
+          <span id="csb-hint" style="font-size:0.72rem; color:#a7f3d0;">ধাপ ১ শেষ হলে পরবর্তী ধাপ আসবে</span>
+        </div>
+
+        <div class="step-progress-bar" id="order-step-indicator">
+          <button type="button" class="step-prog-pill active" data-step-pill="1" onclick="goToOrderStep(1)">১. সার্ভিস</button>
+          <button type="button" class="step-prog-pill" data-step-pill="2" onclick="goToOrderStep(2)">২. প্যাকেজ</button>
+          <button type="button" class="step-prog-pill" data-step-pill="3" onclick="goToOrderStep(3)">৩. তথ্য</button>
+          <button type="button" class="step-prog-pill" data-step-pill="4" onclick="goToOrderStep(4)">৪. পেমেন্ট</button>
+        </div>
+
+        <div class="order-grid" style="grid-template-columns:1fr; max-width:620px; margin:0 auto;">
+          <div class="step-box step-1 pushable" id="box-step-1">
+            <div class="step-header">
+              <span class="step-pill pill-1">ধাপ ১</span>
+              <span>সার্ভিস নির্বাচন করুন</span>
+            </div>
+            <div class="form-group">
+              <label for="ord-service">কোন সার্ভিসটি নিতে চান?</label>
+              <select id="ord-service" class="form-control" onchange="onServiceChange()">
+                <option value="">-- সার্ভিস বাছাই করুন --</option>
+                <option value="Facebook & Instagram Ads">Facebook &amp; Instagram Ads (বুস্টিং)</option>
+                <option value="Google Ads Management">Google Ads Management</option>
+                <option value="Social Media Management">Social Media Management (মাসিক)</option>
+                <option value="Graphic Design">Graphic Design (ব্যানার / লোগো / পোস্ট)</option>
+                <option value="Facebook Page Setup">Facebook Page Setup &amp; Optimization</option>
+                <option value="Landing Page Design">Landing Page Design (ওয়েবসাইট)</option>
+                <option value="Data Entry">Data Entry (Excel / Google Sheets)</option>
+                <option value="Content Writing">Content Writing (Bangla / English)</option>
+                <option value="Video Editing">Video Editing (Reels / Promo Video)</option>
+              </select>
+            </div>
+            <button type="button" class="btn-secondary" onclick="goToOrderStep(2)">পরবর্তী ধাপ: প্যাকেজ বাছাই করুন →</button>
+          </div>
+
+          <div class="step-box step-2 step-locked step-hidden-focus pushable" id="box-step-2">
+            <div class="step-header">
+              <span class="step-pill pill-2">ধাপ ২</span>
+              <span>কোন প্যাকেজটি গ্রহণ করবেন? (কার্ডে ক্লিক করুন)</span>
+            </div>
+            <div class="order-tier-cards" id="order-two-tier-cards"></div>
+            <input type="hidden" id="ord-package" value="" />
+            <div class="form-group">
+              <label for="ord-details">প্রজেক্ট / পেজ লিংক বা বিস্তারিত নির্দেশনা</label>
+              <textarea id="ord-details" rows="2" class="form-control" placeholder="আপনার ফেসবুক পেজ লিংক বা কাজের বিবরণ লিখুন..."></textarea>
+            </div>
+            <div class="step-nav-row">
+              <button type="button" class="step-back-btn" onclick="goToOrderStep(1)">← ধাপ ১</button>
+              <button type="button" class="btn-secondary" style="flex:1;" onclick="unlockStep3()">পরবর্তী ধাপ: আপনার তথ্য →</button>
+            </div>
+          </div>
+
+          <div class="step-box step-3 step-locked step-hidden-focus pushable" id="box-step-3">
+            <div class="step-header">
+              <span class="step-pill pill-3">ধাপ ৩</span>
+              <span>ক্লায়েন্ট তথ্য ও প্রাইভেট অ্যাকাউন্ট</span>
+            </div>
+            <div class="form-group">
+              <label for="ord-name">আপনার পূর্ণ নাম *</label>
+              <input type="text" id="ord-name" class="form-control" placeholder="যেমন: তানভীর আহমেদ" />
+            </div>
+            <div class="form-group">
+              <label for="ord-phone">মোবাইল নম্বর (লগইন ও ট্র্যাকিং আইডি) *</label>
+              <input type="tel" id="ord-phone" class="form-control" placeholder="01XXXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="ord-business">প্রতিষ্ঠান / পেজের নাম</label>
+              <input type="text" id="ord-business" class="form-control" placeholder="যেমন: মডার্ন ফ্যাশন বিডি" />
+            </div>
+            <div class="form-group" id="ord-pass-wrap">
+              <label for="ord-password">একটি পাসওয়ার্ড সেট করুন (পরে কাজের ডেমো দেখতে লাগবে) *</label>
+              <input type="password" id="ord-password" class="form-control" placeholder="কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড" />
+            </div>
+            <div class="step-nav-row">
+              <button type="button" class="step-back-btn" onclick="goToOrderStep(2)">← ধাপ ২</button>
+              <button type="button" class="btn-secondary" style="flex:1;" onclick="unlockStep4()">পরবর্তী ধাপ: পেমেন্ট করুন →</button>
+            </div>
+          </div>
+
+          <div class="step-box step-4 step-locked step-hidden-focus pushable" id="box-step-4">
+            <div class="step-header">
+              <span class="step-pill pill-4">ধাপ ৪</span>
+              <span>bKash / Nagad পেমেন্ট সম্পন্ন করুন</span>
+            </div>
+
+            <div class="pay-methods">
+              <div class="pay-card selected-bkash pushable" id="pay-bkash" onclick="selectPayment('bKash')">
+                <svg width="128" height="46" viewBox="0 0 220 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="6" y="49" fill="#E2136E" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="38">b</text>
+                  <text x="29" y="49" fill="#1F2937" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="36">Kash</text>
+                  <polygon points="116,12 154,18 136,42" fill="#E2136E"/>
+                  <polygon points="154,18 176,38 136,42" fill="#C8105E"/>
+                  <polygon points="176,38 198,34 188,45" fill="#EC4899"/>
+                  <polygon points="136,42 176,38 158,53" fill="#DB2777"/>
+                  <polygon points="136,42 158,53 128,68" fill="#9D174D"/>
+                </svg>
+                <span class="pay-badge-txt" style="background:#fce7f3; color:#be185d;">bKash Send Money</span>
+              </div>
+
+              <div class="pay-card pushable" id="pay-nagad" onclick="selectPayment('Nagad')">
+                <svg width="128" height="48" viewBox="0 0 180 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="90" cy="24" r="19" stroke="#F6921E" stroke-width="4.5" fill="#FFFFFF"/>
+                  <path d="M74 12C85 5 103 7 110 19" stroke="#ED1C24" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="91" cy="17" r="2.8" fill="#ED1C24"/>
+                  <path d="M84 26L92 22L99 29M89 24L84 35M93 26L99 35" stroke="#ED1C24" stroke-width="2.4" stroke-linecap="round"/>
+                  <text x="58" y="68" fill="#ED1C24" font-family="Hind Siliguri, sans-serif" font-weight="800" font-size="32">নগদ</text>
+                </svg>
+                <span class="pay-badge-txt" style="background:#ffedd5; color:#c2410c;">Nagad Send Money</span>
+              </div>
+            </div>
+
+            <div class="pay-number-box">
+              <div>
+                <div style="font-size:0.74rem; color:#94a3b8;">Personal Send Money নম্বর:</div>
+                <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.05rem; font-weight:800; color:#a3e635;">01600-005959</div>
+              </div>
+              <button type="button" class="copy-btn pushable" onclick="copyNumber()">কপি করুন</button>
+            </div>
+
+            <div class="form-group">
+              <label for="ord-amount">পরিশোধিত টাকার পরিমাণ (BDT) *</label>
+              <input type="text" id="ord-amount" class="form-control" readonly />
+            </div>
+
+            <div class="pay-later-box">
+              <div>
+                <div style="font-size:0.8rem; font-weight:700; color:#6ee7b7;">🕒 Pay Later (পরে পেমেন্ট করুন)</div>
+                <div style="font-size:0.72rem; color:#cbd5e1;">এখনই পেমেন্ট করতে না চাইলে Pay Later চালু করে অর্ডার নিশ্চিত করুন।</div>
+              </div>
+              <input type="checkbox" id="ord-pay-later" onchange="onPayLaterToggle()" style="width:18px; height:18px; cursor:pointer;" />
+            </div>
+
+            <div class="form-group" id="ord-trx-group">
+              <label for="ord-trx">Transaction ID (TrxID) লিখুন *</label>
+              <input type="text" id="ord-trx" class="form-control" placeholder="যেমন: BGH7K92M1P" />
+            </div>
+
+            <div class="step-nav-row">
+              <button type="button" class="step-back-btn" onclick="goToOrderStep(3)">← ধাপ ৩</button>
+              <button type="button" class="btn-primary" style="flex:1;" id="submit-order-btn" onclick="submitOrder()">✅ অর্ডার ও A4 Invoice তৈরি করুন</button>
+            </div>
+          </div>
+        </div>
+          <div class="bottom-single-banner pushable" id="page-last-ad-section-2">
+          <div class="bsb-copy">📣 আমাদের অ্যাড ও গ্রোথ সলিউশন — Facebook, Instagram ও Google Ads-এ সঠিক কাস্টমারের কাছে পৌঁছান</div>
+          <button type="button" class="btn-primary order-standout-btn" style="max-width:210px; padding:9px 14px; font-size:0.84rem;" onclick="goToView('order')">অ্যাড / সার্ভিস নিন →</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRIVATE TRACKING & MY WORK DEMO -->
+      <section id="tab-tracking" class="tab-section">
+        <div class="sec-title">
+          <span>আমার অর্ডার, ডেমো ও ফাইনাল ফাইল</span>
+          <button type="button" class="copy-btn pushable" style="background:#22d3ee;" onclick="refreshOrdersFromCloud()">↻ রিফ্রেশ</button>
+        </div>
+        <div id="tracking-content"></div>
+          <div class="bottom-single-banner pushable" id="page-last-ad-section-3">
+          <div class="bsb-copy">📣 আমাদের অ্যাড ও গ্রোথ সলিউশন — Facebook, Instagram ও Google Ads-এ সঠিক কাস্টমারের কাছে পৌঁছান</div>
+          <button type="button" class="btn-primary order-standout-btn" style="max-width:210px; padding:9px 14px; font-size:0.84rem;" onclick="goToView('order')">অ্যাড / সার্ভিস নিন →</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: SINGLE-VIEW CLIENT LOGIN OR REGISTRATION -->
+      <section id="tab-auth" class="tab-section">
+        <div id="auth-container"></div>
+          <div class="bottom-single-banner pushable" id="page-last-ad-section-4">
+          <div class="bsb-copy">📣 আমাদের অ্যাড ও গ্রোথ সলিউশন — Facebook, Instagram ও Google Ads-এ সঠিক কাস্টমারের কাছে পৌঁছান</div>
+          <button type="button" class="btn-primary order-standout-btn" style="max-width:210px; padding:9px 14px; font-size:0.84rem;" onclick="goToView('order')">অ্যাড / সার্ভিস নিন →</button>
+        </div>
+      </section>
+
+      <!-- TAB 5: ADMIN DASHBOARD -->
+      <section id="tab-admin" class="tab-section">
+        <div id="admin-container"></div>
+        <div class="admin-auto-ticker" aria-label="Admin Live Agency Notice">
+          <div class="admin-ticker-track">
+            <span>🛡️ ADS SUITE ADMIN • অর্ডার স্ট্যাটাস (Pending / Processing / Completed / Cancelled) ও ফাইনাল ফাইল আপডেট করুন</span>
+            <span>💳 bKash ও Nagad TrxID (01600-005959) যাচাই করে ক্লায়েন্ট ডেমো প্রকাশ করুন</span>
+            <span>🛡️ ADS SUITE ADMIN • অর্ডার স্ট্যাটাস (Pending / Processing / Completed / Cancelled) ও ফাইনাল ফাইল আপডেট করুন</span>
+            <span>💳 bKash ও Nagad TrxID (01600-005959) যাচাই করে ক্লায়েন্ট ডেমো প্রকাশ করুন</span>
+          </div>
+        </div>
+          <div class="bottom-single-banner pushable" id="page-last-ad-section-5">
+          <div class="bsb-copy">📣 আমাদের অ্যাড ও গ্রোথ সলিউশন — Facebook, Instagram ও Google Ads-এ সঠিক কাস্টমারের কাছে পৌঁছান</div>
+          <button type="button" class="btn-primary order-standout-btn" style="max-width:210px; padding:9px 14px; font-size:0.84rem;" onclick="goToView('order')">অ্যাড / সার্ভিস নিন →</button>
+        </div>
+      </section>
+
+      <footer class="footer-copy common-agency-footer">
+        <div class="footer-nav-row" aria-label="Footer Navigation Row">
+          <button type="button" class="footer-row-link" onclick="switchTab('services')">Home</button>
+          <button type="button" class="footer-row-link" onclick="jumpToSection('services')">Service</button>
+          <button type="button" class="footer-row-link" onclick="jumpToSection('portfolio')">Portfolio</button>
+          <button type="button" class="footer-row-link" onclick="jumpToSection('contact')">Contact</button>
+          <button type="button" class="footer-row-link" onclick="switchTab('auth')">Login / Registration</button>
+          <button type="button" class="footer-row-link" onclick="switchTab('admin')">Admin</button>
+        </div>
+        <div style="margin-bottom:4px;">
+          <button type="button" class="brand-name-only-btn" onclick="jumpToSection('about')">ADS SUITE</button>
+        </div>
+        <div style="margin-top:3px;">Copyright © 2026 by ADS SUITE. All Rights Reserved.</div>
+      </footer>
+    </main>
+
+    <!-- Round Animated Floating WhatsApp Icon -->
+    <div class="floating-actions">
+      <a class="fab-round fab-wa" aria-label="WhatsApp Helpline" href="https://wa.me/8801411105900?text=Assalamu%20Alaikum%20ADS%20SUITE,%20amar%20service%20somporke%20jante%20chai." target="_blank" rel="noopener noreferrer">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16.004 3.2C8.947 3.2 3.226 8.92 3.226 15.976C3.226 18.23 3.815 20.43 4.933 22.368L3.118 29L9.904 27.22C11.773 28.239 13.872 28.776 16.004 28.776H16.01C23.066 28.776 28.788 23.055 28.788 15.999C28.788 12.585 27.459 9.376 25.046 6.962C22.633 4.549 19.424 3.2 16.004 3.2ZM23.462 21.482C23.145 22.375 21.618 23.189 20.896 23.297C20.241 23.395 19.412 23.436 18.501 23.147C17.949 22.972 17.241 22.739 16.334 22.347C12.521 20.701 10.031 16.864 9.841 16.61C9.651 16.357 8.288 14.545 8.288 12.671C8.288 10.797 9.27 9.876 9.619 9.495C9.968 9.114 10.38 9.019 10.634 9.019C10.888 9.019 11.141 9.022 11.363 9.033C11.597 9.044 11.91 8.944 12.219 9.686C12.536 10.448 13.297 12.322 13.392 12.513C13.487 12.703 13.551 12.925 13.424 13.179C13.297 13.433 13.234 13.591 13.044 13.813C12.853 14.035 12.644 14.309 12.473 14.479C12.283 14.669 12.085 14.876 12.307 15.257C12.529 15.638 13.293 16.883 14.424 17.891C15.879 19.188 17.105 19.591 17.485 19.781C17.866 19.972 18.088 19.94 18.31 19.686C18.532 19.432 19.261 18.575 19.515 18.194C19.768 17.813 20.022 17.877 20.371 18.004C20.72 18.131 22.59 19.051 22.971 19.242C23.351 19.432 23.605 19.527 23.7 19.686C23.795 19.845 23.795 20.59 23.462 21.482Z" fill="#FFFFFF"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Payment Receipt Modal -->
+  <div class="modal-backdrop" id="app-modal">
+    <div class="modal-card" id="modal-body"></div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "";
+
+    const SERVICES = [
+      {
+        code: "01",
+        icon: "📢",
+        name: "Facebook & Instagram Ads",
+        subtitle: "Targeted Meta Campaign Setup",
+        priceTag: "৳৫০০ থেকে শুরু",
+        desc: "টার্গেটেড অডিয়েন্স সেটআপ, সেলস ও মেসেজ ক্যাম্পেইন এবং রিপোর্টিং।",
+        basicPrice: "৳৫০০",
+        standardPrice: "৳১,২০০",
+        basicFeatures: [
+          "1 Campaign Setup",
+          "1 Campaign Objective",
+          "1 Ad Set Setup",
+          "Basic Audience Targeting",
+          "1 Ad Creative Setup"
+        ],
+        standardFeatures: [
+          "Up to 2 Campaign Setups",
+          "Multiple Ad Sets & Research",
+          "Custom Audience Setup",
+          "Up to 3 Ad Creative Placements",
+          "Basic Performance Report"
+        ],
+        packages: [
+          { label: "Basic Package (৳৫০০)", amount: "500 BDT" },
+          { label: "Standard Package (৳১,২০০)", amount: "1200 BDT" }
+        ]
+      },
+      {
+        code: "02",
+        icon: "🔍",
+        name: "Google Ads Management",
+        subtitle: "Search & High-Intent Keyword Ads",
+        priceTag: "৳৮০০ থেকে শুরু",
+        desc: "Google Search ক্যাম্পেইন সেটআপ, কিওয়ার্ড টার্গেটিং ও অ্যাড কপি অপ্টিমাইজেশন।",
+        basicPrice: "৳৮০০",
+        standardPrice: "৳১,৮০০",
+        basicFeatures: [
+          "1 Search Campaign Setup",
+          "Up to 15 Keywords",
+          "Ad Copy Setup",
+          "Basic Location Targeting",
+          "Campaign Configuration"
+        ],
+        standardFeatures: [
+          "Up to 2 Search Campaigns",
+          "Up to 30 Keywords",
+          "Multiple Ad Groups & Negative Keywords",
+          "Conversion Tracking Check",
+          "Basic Performance Report"
+        ],
+        packages: [
+          { label: "Basic Package (৳৮০০)", amount: "800 BDT" },
+          { label: "Standard Package (৳১,৮০০)", amount: "1800 BDT" }
+        ]
+      },
+      {
+        code: "03",
+        icon: "📱",
+        name: "Social Media Management",
+        subtitle: "Monthly Page Growth & Posting",
+        priceTag: "৳১,০০০ / মাস",
+        desc: "মাসিক কন্টেন্ট ক্যালেন্ডার, পোস্ট শিডিউলিং, ক্যাপশন ও ইনবক্স মনিটরিং।",
+        basicPrice: "৳১,০০০/মাস",
+        standardPrice: "৳২,৫০০/মাস",
+        basicFeatures: [
+          "8 Social Media Posts",
+          "Caption Writing",
+          "Post Scheduling",
+          "Facebook Page Management",
+          "Basic Inbox Monitoring"
+        ],
+        standardFeatures: [
+          "15 Social Media Posts",
+          "Monthly Content Planning",
+          "Facebook & Instagram Management",
+          "Active Inbox Monitoring",
+          "Monthly Summary Report"
+        ],
+        packages: [
+          { label: "Basic Monthly (৳১,০০০/মাস)", amount: "1000 BDT" },
+          { label: "Standard Monthly (৳২,৫০০/মাস)", amount: "2500 BDT" }
+        ]
+      },
+      {
+        code: "04",
+        icon: "🎨",
+        name: "Graphic Design",
+        subtitle: "Social Media Posters & Brand Creatives",
+        priceTag: "৳৩৫০ থেকে শুরু",
+        desc: "আকর্ষণীয় সোশ্যাল মিডিয়া পোস্টার, প্রোডাক্ট ব্যানার এবং ব্র্যান্ড কালার ডিজাইন।",
+        basicPrice: "৳৩৫০",
+        standardPrice: "৳৫০০",
+        basicFeatures: [
+          "1 Professional Social Media Design",
+          "Text and Image Arrangement",
+          "JPG/PNG High-Res Delivery",
+          "1 Revision"
+        ],
+        standardFeatures: [
+          "3 Professional Designs",
+          "Creative Layout",
+          "Brand Color Consistency",
+          "JPG/PNG High-Res Delivery",
+          "2 Revisions"
+        ],
+        packages: [
+          { label: "Basic Package (৳৩৫০)", amount: "350 BDT" },
+          { label: "Standard Package (৳৫০০)", amount: "500 BDT" }
+        ]
+      },
+      {
+        code: "05",
+        icon: "⚙️",
+        name: "Facebook Page Setup",
+        subtitle: "Complete Business Page & WhatsApp Setup",
+        priceTag: "৳৫০০ থেকে শুরু",
+        desc: "প্রফেশনাল পেজ ক্রিয়েট, ইউজারনেম, প্রোফাইল-কভার, WhatsApp বাটন ও SEO সেটআপ।",
+        basicPrice: "৳৫০০",
+        standardPrice: "৳১,০০০",
+        basicFeatures: [
+          "Facebook Page Creation",
+          "Page Name & Username Setup",
+          "Category Selection",
+          "Profile Picture & Basic Info"
+        ],
+        standardFeatures: [
+          "Complete Facebook Page Setup",
+          "Profile and Cover Setup",
+          "About Section Optimization",
+          "WhatsApp & Action Button Setup",
+          "Basic Page SEO Optimization"
+        ],
+        packages: [
+          { label: "Basic Package (৳৫০০)", amount: "500 BDT" },
+          { label: "Standard Package (৳১,০০০)", amount: "1000 BDT" }
+        ]
+      },
+      {
+        code: "06",
+        icon: "💻",
+        name: "Landing Page Design",
+        subtitle: "High-Converting Responsive Web Page",
+        priceTag: "৳১,৫০০ থেকে শুরু",
+        desc: "মোবাইল-ফার্স্ট রেসপন্সিভ প্রোডাক্ট ল্যান্ডিং পেজ, লিড ফর্ম ও WhatsApp ইন্টিগ্রেশন।",
+        basicPrice: "৳১,৫০০",
+        standardPrice: "৳৩,৫০০",
+        basicFeatures: [
+          "1 Responsive Landing Page",
+          "Hero & Product/Service Section",
+          "Contact Form",
+          "WhatsApp Button",
+          "Mobile Responsive Layout"
+        ],
+        standardFeatures: [
+          "Custom Landing Page UI",
+          "Multiple Professional Sections",
+          "Lead Collection Form",
+          "WhatsApp & CTA Integration",
+          "Basic SEO Setup"
+        ],
+        packages: [
+          { label: "Basic Package (৳১,৫০০)", amount: "1500 BDT" },
+          { label: "Standard Package (৳৩,৫০০)", amount: "3500 BDT" }
+        ]
+      },
+      {
+        code: "07",
+        icon: "📊",
+        name: "Data Entry",
+        subtitle: "Excel, Google Sheets & File Conversion",
+        priceTag: "৳৩০০ থেকে শুরু",
+        desc: "MS Excel ও Google Sheets ডাটা এন্ট্রি, PDF কনভার্শন, ডাটা ক্লিনিং ও ওয়েব রিসার্চ।",
+        basicPrice: "৳৩০০",
+        standardPrice: "৳৮০০",
+        basicFeatures: [
+          "Up to 100 Standard Entries",
+          "MS Excel / Google Sheets",
+          "Copy-Paste Data Entry",
+          "Basic Formatting",
+          "Organized Data Delivery"
+        ],
+        standardFeatures: [
+          "Up to 300 Entries",
+          "Excel Formatting & Data Cleaning",
+          "PDF to Word/Excel Conversion",
+          "Basic Web Research",
+          "Organized Data Delivery"
+        ],
+        packages: [
+          { label: "Basic Package (৳৩০০)", amount: "300 BDT" },
+          { label: "Standard Package (৳৮০০)", amount: "800 BDT" }
+        ]
+      },
+      {
+        code: "08",
+        icon: "✍️",
+        name: "Content Writing",
+        subtitle: "Bangla & English Captions & Descriptions",
+        priceTag: "৳২০০ থেকে শুরু",
+        desc: "বাংলা ও ইংরেজিতে আকর্ষণীয় ফেসবুক ক্যাপশন এবং SEO-ফ্রেন্ডলি প্রোডাক্ট বিবরণ।",
+        basicPrice: "৳২০০",
+        standardPrice: "৳৫০০",
+        basicFeatures: [
+          "1 Facebook Caption",
+          "100–150 Words",
+          "Bangla or English",
+          "1 Revision"
+        ],
+        standardFeatures: [
+          "3 Social Media Captions",
+          "OR 3 Product Descriptions",
+          "SEO-Friendly Content",
+          "Bangla or English",
+          "2 Revisions"
+        ],
+        packages: [
+          { label: "Basic Package (৳২০০)", amount: "200 BDT" },
+          { label: "Standard Package (৳৫০০)", amount: "500 BDT" }
+        ]
+      },
+      {
+        code: "09",
+        icon: "🎬",
+        name: "Video Editing",
+        subtitle: "Short Video & AI Model Video",
+        priceTag: "৳৬৫০ থেকে শুরু",
+        desc: "প্রমোশনাল শর্ট ভিডিও ও AI/Human মডেল ভিডিও এডিটিং, টেক্সট অ্যানিমেশন ও মিউজিকসহ।",
+        basicPrice: "৳৬৫০",
+        standardPrice: "৳১,১০০",
+        basicFeatures: [
+          "20 Seconds Video",
+          "Professional Editing",
+          "Text Animation",
+          "Background Music",
+          "1 Revision"
+        ],
+        standardFeatures: [
+          "40 Seconds with Model",
+          "AI / Human Model",
+          "Premium Effects",
+          "Voiceover / Music",
+          "2 Revisions"
+        ],
+        packages: [
+          { label: "Basic Package (৳৬৫০)", amount: "650 BDT" },
+          { label: "Standard Package (৳১,১০০)", amount: "1100 BDT" }
+        ]
+      }
+    ];
+
+    let selectedPayment = "bKash";
+    let isAdminLoggedIn = sessionStorage.getItem("ads_admin_auth") === "true";
+    let adminStatusFilter = "ALL";
+    let bannerIdx = 0;
+    let activeSrvIdx = 0;
+    let srvUserPauseUntil = 0;
+    let authMode = "login";
+    let currentUser = JSON.parse(localStorage.getItem("ads_current_user") || "null");
+    let localUsers = JSON.parse(localStorage.getItem("ads_users") || "[]");
+    let localOrders = JSON.parse(localStorage.getItem("ads_orders") || "[]");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    async function hashPassword(plain) {
+      const clean = String(plain || "").trim();
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const msgUint8 = new TextEncoder().encode("ADS_SALT_2026_" + clean);
+          const hashBuffer = await crypto.subtle.digest("SHA-256", msgUint8);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return "sha256:" + hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (e) {}
+      return "b64:" + btoa(unescape(encodeURIComponent("ADS_SALT_2026_" + clean)));
+    }
+
+    function normalizeStatus(st) {
+      const s = String(st || "Pending").trim();
+      if (s === "In Progress" || s === "More Time Needed" || s === "Processing") return "Processing";
+      if (s === "Completed") return "Completed";
+      if (s === "Cancelled") return "Cancelled";
+      return "Pending";
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      const ripple = document.createElement("span");
+      ripple.className = "click-ripple";
+      ripple.style.left = e.clientX + "px";
+      ripple.style.top = e.clientY + "px";
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 650);
+    });
+
+    function goBanner(index) {
+      bannerIdx = index;
+      const track = document.getElementById("banner-track");
+      if (track) track.style.transform = `translateX(-${bannerIdx * 100}%)`;
+      document.querySelectorAll(".b-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === bannerIdx);
+      });
+    }
+
+    setInterval(() => {
+      const homeTab = document.getElementById("tab-services");
+      if (homeTab && homeTab.classList.contains("active")) {
+        goBanner((bannerIdx + 1) % 3);
+      }
+    }, 4200);
+
+    function playTone(freq = 540, duration = 0.06) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.04, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function pauseServiceAutoSlide(ms = 6000) {
+      srvUserPauseUntil = Date.now() + ms;
+    }
+
+    setInterval(() => {
+      const homeTab = document.getElementById("tab-services");
+      const slider = document.getElementById("service-list");
+      if (!homeTab || !homeTab.classList.contains("active") || !slider) return;
+      if (Date.now() < srvUserPauseUntil) return;
+      if (slider.scrollWidth <= slider.clientWidth + 4) return;
+
+      const cards = slider.querySelectorAll(".service-card-landscape");
+      if (!cards.length) return;
+      const nextIdx = (activeSrvIdx + 1) % SERVICES.length;
+      activeSrvIdx = nextIdx;
+      updateServiceDots(nextIdx);
+      slider.scrollTo({
+        left: cards[nextIdx].offsetLeft - 2,
+        behavior: "smooth"
+      });
+    }, 3200);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const srvSlider = document.getElementById("service-list");
+      if (srvSlider) {
+        srvSlider.addEventListener("pointerdown", () => pauseServiceAutoSlide(6500), { passive: true });
+        srvSlider.addEventListener("touchstart", () => pauseServiceAutoSlide(6500), { passive: true });
+        srvSlider.addEventListener("wheel", () => pauseServiceAutoSlide(5000), { passive: true });
+      }
+      updateLiveWorkCounts();
+      renderServices();
+      updateCloudBadge();
+      prefillOrderUser();
+      renderTracking();
+      renderAuth();
+      renderAdmin();
+      if (GOOGLE_SCRIPT_URL) {
+        refreshOrdersFromCloud(true);
+      }
+    });
+
+    function updateCloudBadge() {
+      if (!badge) return;
+      if (GOOGLE_SCRIPT_URL) {
+        badge.textContent = "☁️ Cloud Synced • ⇄ স্লাইড";
+        badge.style.color = "#a3e635";
+      } else {
+        badge.textContent = "⇄ অটো স্লাইড";
+      }
+    }
+
+            const COMPACT_FAQ_ANSWERS = {
+      pay: "bKash বা Nagad Personal Send Money নম্বর 01600-005959-এ টাকা পাঠিয়ে TrxID দিন।",
+      later: "Pay Later সিলেক্ট করলে এখনই TrxID ছাড়া অর্ডার ও A4 ইনভয়েস তৈরি করতে পারবেন।",
+      demo: "অর্ডারের পর লগইন করে ট্র্যাকিং ট্যাবে কাজের লাইভ ডেমো ও ফাইনাল ফাইল পাবেন।",
+      help: "সরাসরি যোগাযোগের জন্য অফিস/WhatsApp নম্বর: +8801411105900।"
+    };
+
+    let activeCompactFaqKey = null;
+
+    function toggleCompactFaq(key) {
+      if (!drawer) return;
+      if (activeCompactFaqKey === key) {
+        activeCompactFaqKey = null;
+        drawer.classList.remove("open");
+        drawer.textContent = "";
+      } else {
+        activeCompactFaqKey = key;
+        drawer.textContent = COMPACT_FAQ_ANSWERS[key] || "";
+        drawer.classList.add("open");
+      }
+      document.querySelectorAll("[data-faq-btn]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-faq-btn") === activeCompactFaqKey);
+      });
+      playTone(620, 0.05);
+    }
+
+        function toggleQuestionAnswerSection() {
+      if (!listEl) return;
+      const nextOpen = !listEl.classList.contains("open");
+      listEl.classList.toggle("open", nextOpen);
+      if (btnEl) btnEl.classList.toggle("active", nextOpen);
+      playTone(620, 0.05);
+    }
+
+    function toggleSingleQaItem(ansId) {
+      const ansEl = document.getElementById(ansId);
+      if (!ansEl) return;
+      ansEl.classList.toggle("open");
+      playTone(660, 0.05);
+    }
+
+        function openOptionPopup(key) {
+      playTone(620, 0.05);
+      const modal = document.getElementById("app-modal");
+      const body = document.getElementById("modal-body");
+      if (!modal || !body) return;
+
+      const closeHeader = (title) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div style="font-size:1.05rem; font-weight:800; color:#e9d5ff;">${title}</div>
+          <button type="button" class="copy-btn" style="background:#334155; color:#fff;" onclick="document.getElementById('app-modal').classList.remove('open')">✕</button>
+        </div>
+      `;
+
+      if (key === "service") {
+        body.innerHTML = closeHeader("📢 Our Services") + `
+          <div style="display:flex; flex-direction:column; gap:8px; max-height:60vh; overflow-y:auto;">
+            ${SERVICES.map((s, idx) => `
+              <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:9px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <div style="font-size:0.85rem; font-weight:700; color:#f8fafc;">${s.icon} ${escapeHtml(s.name)}</div>
+                  <div style="font-size:0.74rem; color:#6ee7b7;">${escapeHtml(s.basicPrice)} থেকে শুরু</div>
+                </div>
+                <button type="button" class="copy-btn order-standout-btn" onclick="document.getElementById('app-modal').classList.remove('open'); quickOrder(${idx});">অর্ডার</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (key === "portfolio") {
+        body.innerHTML = closeHeader("💼 Portfolio") + `
+          <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">আমাদের সম্পন্নকৃত কাজ ও প্রজেক্টসমূহ:</p>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:0.8rem; color:#e2e8f0;">
+            <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.28); border-radius:10px; padding:9px;">• Facebook &amp; Instagram Sales &amp; Message Campaigns</div>
+            <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.28); border-radius:10px; padding:9px;">• Responsive Landing Pages &amp; Brand Creatives</div>
+            <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.28); border-radius:10px; padding:9px;">• Short Promo Videos, Content &amp; Data Sheet Solutions</div>
+          </div>
+        `;
+      } else if (key === "contact") {
+        body.innerHTML = closeHeader("📞 Contact") + `
+          <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">সরাসরি যোগাযোগ করতে নিচের মাধ্যম ব্যবহার করুন:</p>
+          <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:10px; font-size:0.82rem; color:#f8fafc; margin-bottom:12px;">
+            <div><strong>WhatsApp / Phone:</strong> +8801411105900</div>
+            <div style="margin-top:4px;"><strong>bKash / Nagad:</strong> 01600-005959</div>
+          </div>
+          <a href="https://wa.me/8801411105900?text=Assalamu%20Alaikum%20ADS%20SUITE" target="_blank" rel="noopener noreferrer" class="btn-primary order-standout-btn" style="display:block; text-align:center; text-decoration:none;">WhatsApp-এ মেসেজ দিন →</a>
+        `;
+      } else if (key === "tracking") {
+        renderTracking();
+        body.innerHTML = closeHeader("📦 Order Tracking") + (document.getElementById("tracking-content")?.innerHTML || "");
+      } else if (key === "login") {
+        renderAuth();
+        body.innerHTML = closeHeader("🔐 Client Login") + (document.getElementById("auth-container")?.innerHTML || "");
+      } else if (key === "admin") {
+        renderAdmin();
+        body.innerHTML = closeHeader("🛡️ Admin Panel") + (document.getElementById("admin-container")?.innerHTML || "");
+      }
+
+      modal.classList.add("open");
+    }
+
+        function goToView(key) {
+      const modal = document.getElementById("app-modal");
+      if (modal) modal.classList.remove("open");
+
+      document.querySelectorAll(".main-nav-row .nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-nav") === key || (key === "order" && b.getAttribute("data-tab") === "order"));
+      });
+
+      if (key === "home") {
+        switchTab("services");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (key === "service") {
+        switchTab("services");
+        setTimeout(() => {
+          document.getElementById("sec-services")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+        return;
+      }
+      if (key === "portfolio") {
+        switchTab("services");
+        setTimeout(() => {
+          document.getElementById("sec-testimonials")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+        return;
+      }
+      if (key === "contact") {
+        switchTab("services");
+        setTimeout(() => {
+          document.getElementById("page-last-ad-section")?.scrollIntoView({ behavior: "smooth", block: "end" });
+        }, 60);
+        return;
+      }
+      if (key === "tracking") {
+        switchTab("tracking");
+        return;
+      }
+      if (key === "login") {
+        switchTab("auth");
+        return;
+      }
+      if (key === "admin") {
+        switchTab("admin");
+        return;
+      }
+      if (key === "order") {
+        switchTab("order");
+        return;
+      }
+    }
+
+    function jumpToSection(secKey) {
+      switchTab("services");
+      setTimeout(() => {
+        const el = document.getElementById("sec-" + secKey);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+
+    function switchTab(tabName) {
+      playTone(580, 0.05);
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      const targetSec = document.getElementById("tab-" + tabName);
+      const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (targetSec) targetSec.classList.add("active");
+      if (targetBtn) targetBtn.classList.add("active");
+
+      if (tabName === "tracking") renderTracking();
+      if (tabName === "auth") renderAuth();
+      if (tabName === "admin") renderAdmin();
+      if (tabName === "order") prefillOrderUser();
+    }
+
+    function openAuthWithMode(mode) {
+      authMode = mode;
+      switchTab("auth");
+    }
+
+        // Uniform Pricing Section State & Renderer (Defaults to 09. Video Editing)
+    let activePricingIdx = 8;
+
+    function selectPricingService(idx) {
+      activePricingIdx = idx;
+      playTone(620, 0.05);
+      renderPricingCards();
+    }
+
+    function orderSpecificPackage(srvIdx, pkgIdx) {
+      switchTab("order");
+      const sel = document.getElementById("ord-service");
+      if (sel) {
+        sel.value = SERVICES[srvIdx].name;
+        onServiceChange();
+        const pkgSel = document.getElementById("ord-package");
+        if (pkgSel && pkgSel.options[pkgIdx]) {
+          pkgSel.selectedIndex = pkgIdx;
+          onPackageChange();
+        }
+      }
+    }
+
+    function renderPricingCards() {
+      if (!tabsEl || !displayEl) return;
+
+      tabsEl.innerHTML = SERVICES.map((s, idx) => `
+        <button type="button" class="p-tab-chip ${idx === activePricingIdx ? "active" : ""}" onclick="selectPricingService(${idx})">
+          ${s.code}. ${escapeHtml(s.name)}
+        </button>
+      `).join("");
+
+      const s = SERVICES[activePricingIdx] || SERVICES[8];
+      displayEl.innerHTML = `
+        <div class="pricing-active-header pushable">
+          <div>
+            <div style="font-size:0.75rem; font-weight:800; color:#34d399; letter-spacing:0.4px;">${s.code}. ${escapeHtml(s.name).toUpperCase()}</div>
+            <div style="font-size:1rem; font-weight:700; color:#ffffff;">${escapeHtml(s.subtitle)}</div>
+          </div>
+          <span class="srv-price">${escapeHtml(s.priceTag)}</span>
+        </div>
+
+        <div class="pricing-pair-grid">
+          <!-- Basic Card -->
+          <div class="uniform-price-card pushable">
+            <div>
+              <div class="upc-tier-row">
+                <span class="upc-tier-badge">Basic</span>
+                <span style="font-size:0.74rem; color:#94a3b8;">Starter</span>
+              </div>
+              <div class="upc-price">${escapeHtml(s.basicPrice)}</div>
+              <ul class="upc-features">
+                ${s.basicFeatures.map(f => `<li><span class="upc-check">✓</span><span>${escapeHtml(f)}</span></li>`).join("")}
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary" onclick="orderSpecificPackage(${activePricingIdx}, 0)">Basic অর্ডার করুন →</button>
+          </div>
+
+          <!-- Standard Card -->
+          <div class="uniform-price-card standard-card pushable">
+            <div>
+              <div class="upc-tier-row">
+                <span class="upc-tier-badge">Standard</span>
+                <span style="font-size:0.74rem; color:#6ee7b7; font-weight:700;">Popular</span>
+              </div>
+              <div class="upc-price">${escapeHtml(s.standardPrice)}</div>
+              <ul class="upc-features">
+                ${s.standardFeatures.map(f => `<li><span class="upc-check">✓</span><span>${escapeHtml(f)}</span></li>`).join("")}
+              </ul>
+            </div>
+            <button type="button" class="btn-primary" onclick="orderSpecificPackage(${activePricingIdx}, 1)">Standard অর্ডার করুন →</button>
+          </div>
+        </div>
+      `;
+    }
+
+        function updateLiveWorkCounts() {
+      const pEl = document.getElementById("stat-pending-count");
+      const prEl = document.getElementById("stat-processing-count");
+      const cEl = document.getElementById("stat-completed-count");
+      if (!pEl || !prEl || !cEl) return;
+
+      const extraP = localOrders.filter(o => normalizeStatus(o.status) === "Pending").length;
+      const extraPr = localOrders.filter(o => normalizeStatus(o.status) === "Processing").length;
+      const extraC = localOrders.filter(o => normalizeStatus(o.status) === "Completed").length;
+
+      pEl.textContent = String(12 + extraP);
+      prEl.textContent = String(28 + extraPr);
+      cEl.textContent = String(248 + extraC);
+    }
+
+    function renderServices() {
+      const container = document.getElementById("service-list");
+      const dotsContainer = document.getElementById("service-dots");
+      if (!container || !dotsContainer) return;
+
+      container.innerHTML = SERVICES.map((s, idx) => `
+        <div class="service-card-landscape pushable" data-srv-idx="${idx}">
+          <div>
+            <div class="srv-land-top">
+              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <span class="srv-icon-pill">${s.icon}</span>
+                <div class="srv-name">${escapeHtml(s.name)}</div>
+              </div>
+              <div class="srv-price">${escapeHtml(s.basicPrice)} থেকে শুরু</div>
+            </div>
+            <div class="srv-desc">${escapeHtml(s.desc)}</div>
+          </div>
+          <div class="srv-split-actions">
+            <button type="button" class="srv-order-btn order-standout-btn" onclick="quickOrder(${idx})">গ্রহণ করুন →</button>
+            <button type="button" class="srv-detail-btn" onclick="openServiceInfoModal(${idx})">বিস্তারিত</button>
+          </div>
+        </div>
+      `).join("");
+
+      dotsContainer.innerHTML = SERVICES.map((_, idx) => `
+        <button type="button" class="s-dot ${idx === 0 ? "active" : ""}" aria-label="Service ${idx + 1}" onclick="scrollToService(${idx})"></button>
+      `).join("");
+
+      container.addEventListener("scroll", () => {
+        const cards = container.querySelectorAll(".service-card-landscape");
+        if (!cards.length) return;
+        const cardWidth = cards[0].offsetWidth + 12;
+        const idx = Math.min(SERVICES.length - 1, Math.max(0, Math.round(container.scrollLeft / cardWidth)));
+        if (idx !== activeSrvIdx) {
+          activeSrvIdx = idx;
+          updateServiceDots(idx);
+        }
+      }, { passive: true });
+    }
+
+    function updateServiceDots(idx) {
+      document.querySelectorAll(".s-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === idx);
+      });
+    }
+
+    function scrollToService(idx) {
+      pauseServiceAutoSlide(6000);
+      const container = document.getElementById("service-list");
+      const cards = container.querySelectorAll(".service-card-landscape");
+      if (!cards[idx]) return;
+      playTone(620, 0.05);
+      activeSrvIdx = idx;
+      updateServiceDots(idx);
+      container.scrollTo({
+        left: cards[idx].offsetLeft - 2,
+        behavior: "smooth"
+      });
+    }
+
+    function slideServiceBy(dir) {
+      const next = (activeSrvIdx + dir + SERVICES.length) % SERVICES.length;
+      scrollToService(next);
+    }
+
+        function openServiceInfoModal(idx) {
+      const s = SERVICES[idx];
+      if (!s) return;
+      playTone(620, 0.06);
+      const modal = document.getElementById("app-modal");
+      const body = document.getElementById("modal-body");
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div style="font-size:1.05rem; font-weight:800; color:#e9d5ff;">${s.icon} ${escapeHtml(s.name)}</div>
+          <button type="button" class="copy-btn" style="background:#334155; color:#fff;" onclick="document.getElementById('app-modal').classList.remove('open')">✕</button>
+        </div>
+        <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:12px;">${escapeHtml(s.desc)}</p>
+
+        <div style="background:rgba(15,23,42,0.9); border:1px solid rgba(168,85,247,0.35); border-radius:12px; padding:11px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; font-weight:700; color:#d8b4fe; margin-bottom:6px;">
+            <span>Basic প্যাকেজ</span>
+            <span>${escapeHtml(s.basicPrice)}</span>
+          </div>
+          <ul style="list-style:none; font-size:0.8rem; color:#e2e8f0; display:flex; flex-direction:column; gap:4px;">
+            ${(s.basicFeatures || []).map(f => `<li>✓ ${escapeHtml(f)}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.45); border-radius:12px; padding:11px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-weight:700; color:#6ee7b7; margin-bottom:6px;">
+            <span>Standard / Premium</span>
+            <span>${escapeHtml(s.standardPrice)}</span>
+          </div>
+          <ul style="list-style:none; font-size:0.8rem; color:#e2e8f0; display:flex; flex-direction:column; gap:4px;">
+            ${(s.standardFeatures || []).map(f => `<li>✓ ${escapeHtml(f)}</li>`).join("")}
+          </ul>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="document.getElementById('app-modal').classList.remove('open'); quickOrder(${idx});">এই সার্ভিসটি গ্রহণ করুন →</button>
+      `;
+      modal.classList.add("open");
+    }
+
+    function quickOrder(idx) {
+      switchTab("order");
+      const sel = document.getElementById("ord-service");
+      if (sel) {
+        sel.value = SERVICES[idx].name;
+        onServiceChange();
+      }
+    }
+
+    function pickTierCard(srvIdx, tierIdx) {
+      const srv = SERVICES[srvIdx];
+      if (!srv || !srv.packages[tierIdx]) return;
+      const chosen = srv.packages[tierIdx];
+      document.getElementById("ord-package").value = chosen.label;
+      document.getElementById("ord-amount").value = chosen.amount;
+      renderOrderTwoTierCards(srv, tierIdx);
+      updateOrderSummaryStrip();
+      playTone(640, 0.05);
+    }
+
+    function renderOrderTwoTierCards(srv, activeIdx = 0) {
+      const wrap = document.getElementById("order-two-tier-cards");
+      if (!wrap || !srv) return;
+      const bFeat = (srv.basicFeatures || []).slice(0, 3).join(" • ");
+      const sFeat = (srv.standardFeatures || []).slice(0, 3).join(" • ");
+      wrap.innerHTML = `
+        <div class="tier-choice-card ${activeIdx === 0 ? "active-basic" : ""}" onclick="pickTierCard(${SERVICES.indexOf(srv)}, 0)">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="tcc-label">Basic প্যাকেজ</span>
+            ${activeIdx === 0 ? '<span style="font-size:0.7rem; color:#d8b4fe; font-weight:700;">✓ নির্বাচিত</span>' : ''}
+          </div>
+          <div class="tcc-price">${escapeHtml(srv.basicPrice || "")}</div>
+          <div class="tcc-meta">${escapeHtml(bFeat)}</div>
+        </div>
+        <div class="tier-choice-card ${activeIdx === 1 ? "active-standard" : ""}" onclick="pickTierCard(${SERVICES.indexOf(srv)}, 1)">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="tcc-label" style="color:#6ee7b7;">Standard / Premium</span>
+            ${activeIdx === 1 ? '<span style="font-size:0.7rem; color:#6ee7b7; font-weight:700;">✓ নির্বাচিত</span>' : ''}
+          </div>
+          <div class="tcc-price" style="color:#34d399;">${escapeHtml(srv.standardPrice || "")}</div>
+          <div class="tcc-meta">${escapeHtml(sFeat)}</div>
+        </div>
+      `;
+    }
+
+    let currentOrderStep = 1;
+
+    const STEP_META = {
+      1: { label: "বর্তমান ধাপ: ধাপ ১ / ৪ — সার্ভিস নির্বাচন", hint: "সার্ভিস সিলেক্ট করে ধাপ ২-এ যান" },
+      2: { label: "বর্তমান ধাপ: ধাপ ২ / ৪ — প্যাকেজ ও বিবরণ", hint: "কার্ড সিলেক্ট করে ধাপ ৩-এ যান" },
+      3: { label: "বর্তমান ধাপ: ধাপ ৩ / ৪ — ক্লায়েন্ট তথ্য", hint: "নাম ও মোবাইল দিয়ে ধাপ ৪-এ যান" },
+      4: { label: "বর্তমান ধাপ: ধাপ ৪ / ৪ — পেমেন্ট ও ইনভয়েস", hint: "bKash/Nagad বা Pay Later দিন" }
+    };
+
+    function updateOrderSummaryStrip() {
+      const srvVal = document.getElementById("ord-service")?.value || "বাছাই করুন";
+      const pkgVal = document.getElementById("ord-package")?.value || "Basic";
+      const amtVal = document.getElementById("ord-amount")?.value || "৳৫০০";
+      const srvEl = document.getElementById("ols-service-text");
+      const pkgEl = document.getElementById("ols-pkg-text");
+      const amtEl = document.getElementById("ols-amount-text");
+      if (srvEl) srvEl.textContent = "সার্ভিস: " + srvVal;
+      if (pkgEl) pkgEl.textContent = "প্যাকেজ: " + (pkgVal.includes("Standard") ? "Standard" : "Basic");
+      if (amtEl) amtEl.textContent = amtVal;
+    }
+
+    function syncOrderWizardView(stepNum) {
+      currentOrderStep = stepNum;
+      const meta = STEP_META[stepNum] || STEP_META[1];
+      const lbl = document.getElementById("csb-label");
+      const hnt = document.getElementById("csb-hint");
+      if (lbl) lbl.textContent = meta.label;
+      if (hnt) hnt.textContent = meta.hint;
+
+      [1, 2, 3, 4].forEach((n) => {
+        const box = document.getElementById("box-step-" + n);
+        const pill = document.querySelector(`[data-step-pill="${n}"]`);
+        if (box) {
+          box.classList.toggle("step-hidden-focus", n !== stepNum);
+        }
+        if (pill) {
+          pill.classList.toggle("active", n === stepNum);
+          pill.classList.toggle("done", n < stepNum);
+        }
+      });
+      updateOrderSummaryStrip();
+    }
+
+    function goToOrderStep(stepNum) {
+      if (stepNum >= 2) {
+        const srvName = document.getElementById("ord-service")?.value;
+        if (!srvName) {
+          alert("আগে ধাপ ১ থেকে একটি সার্ভিস নির্বাচন করুন।");
+          return;
+        }
+        const box2 = document.getElementById("box-step-2");
+        if (box2) box2.classList.remove("step-locked");
+      }
+      if (stepNum >= 3) {
+        const box3 = document.getElementById("box-step-3");
+        if (box3) box3.classList.remove("step-locked");
+        prefillOrderUser();
+      }
+      if (stepNum >= 4) {
+        const box4 = document.getElementById("box-step-4");
+        if (box4) box4.classList.remove("step-locked");
+      }
+      playTone(620, 0.05);
+      syncOrderWizardView(stepNum);
+    }
+
+    function onServiceChange() {
+      const srvName = document.getElementById("ord-service").value;
+      const step2 = document.getElementById("box-step-2");
+
+      if (!srvName) {
+        step2.classList.add("step-locked");
+        syncOrderWizardView(1);
+        return;
+      }
+      playTone(620, 0.06);
+      const found = SERVICES.find(s => s.name === srvName);
+      if (!found) return;
+      document.getElementById("ord-package").value = found.packages[0].label;
+      document.getElementById("ord-amount").value = found.packages[0].amount;
+      renderOrderTwoTierCards(found, 0);
+      step2.classList.remove("step-locked");
+      syncOrderWizardView(2);
+    }
+
+    function onPackageChange() {}
+
+    function unlockStep3() {
+      playTone(660, 0.06);
+      document.getElementById("box-step-3").classList.remove("step-locked");
+      prefillOrderUser();
+      syncOrderWizardView(3);
+    }
+
+    function prefillOrderUser() {
+      const passWrap = document.getElementById("ord-pass-wrap");
+      if (!passWrap) return;
+      if (currentUser) {
+        document.getElementById("ord-name").value = currentUser.name || "";
+        document.getElementById("ord-phone").value = currentUser.phone || "";
+        document.getElementById("ord-business").value = currentUser.business || "";
+        passWrap.style.display = "none";
+      } else {
+        passWrap.style.display = "block";
+      }
+    }
+
+    function unlockStep4() {
+      const name = document.getElementById("ord-name").value.trim();
+      const phone = document.getElementById("ord-phone").value.trim();
+      const pass = document.getElementById("ord-password").value.trim();
+
+      if (!name || !/^01[3-9]\d{8}$/.test(phone)) {
+        alert("অনুগ্রহ করে আপনার নাম ও সঠিক ১১ সংখ্যার মোবাইল নম্বর (01XXXXXXXXX) দিন।");
+        return;
+      }
+      if (!currentUser && pass.length < 4) {
+        alert("আপনার কাজের ডেমো প্রাইভেট রাখতে কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড দিন।");
+        return;
+      }
+      playTone(720, 0.07);
+      document.getElementById("box-step-4").classList.remove("step-locked");
+      syncOrderWizardView(4);
+    }
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      playTone(600, 0.05);
+      document.getElementById("pay-bkash").classList.toggle("selected-bkash", method === "bKash");
+      document.getElementById("pay-nagad").classList.toggle("selected-nagad", method === "Nagad");
+    }
+
+    function copyNumber() {
+      navigator.clipboard?.writeText("01600005959");
+      playTone(780, 0.07);
+      alert("পেমেন্ট নম্বর 01600-005959 কপি হয়েছে!");
+    }
+
+    async function callCloudApi(payload) {
+      if (!GOOGLE_SCRIPT_URL) return null;
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function onPayLaterToggle() {
+      const isPayLater = Boolean(document.getElementById("ord-pay-later")?.checked);
+      const trxGroup = document.getElementById("ord-trx-group");
+      if (trxGroup) {
+        trxGroup.style.display = isPayLater ? "none" : "block";
+      }
+      playTone(640, 0.05);
+    }
+
+    async function submitOrder() {
+      const service = document.getElementById("ord-service").value;
+      const pkg = document.getElementById("ord-package").value;
+      const details = document.getElementById("ord-details").value.trim();
+      const clientName = document.getElementById("ord-name").value.trim();
+      const phone = document.getElementById("ord-phone").value.trim();
+      const business = document.getElementById("ord-business").value.trim();
+      const rawPassword = document.getElementById("ord-password").value.trim();
+      const amount = document.getElementById("ord-amount").value;
+      const isPayLater = Boolean(document.getElementById("ord-pay-later")?.checked);
+      const trxId = isPayLater ? "PAY-LATER" : document.getElementById("ord-trx").value.trim().toUpperCase();
+      const payMethodLabel = isPayLater ? "Pay Later" : selectedPayment;
+
+      if (!service || !pkg) {
+        alert("অনুগ্রহ করে সার্ভিস ও প্যাকেজ বাছাই করুন।");
+        return;
+      }
+      if (!isPayLater && (!trxId || trxId.length < 4)) {
+        alert("অনুগ্রহ করে সঠিক bKash বা Nagad Transaction ID (TrxID) লিখুন অথবা Pay Later সিলেক্ট করুন।");
+        return;
+      }
+
+      const btn = document.getElementById("submit-order-btn");
+      btn.disabled = true;
+      btn.textContent = "অর্ডার সেভ হচ্ছে...";
+
+      const orderId = "ADS-" + Math.floor(100000 + Math.random() * 900000);
+      const invoiceNo = "INV-" + new Date().getFullYear() + "-" + Math.floor(10000 + Math.random() * 90000);
+      const newOrder = {
+        date: new Date().toLocaleDateString("en-GB"),
+        orderId,
+        invoiceNo,
+        clientName,
+        phone,
+        business,
+        service,
+        pkg,
+        amount,
+        method: payMethodLabel,
+        paymentStatus: isPayLater ? "Pay Later (Due)" : "Submitted",
+        trxId,
+        details,
+        status: "Pending",
+        demoLink: "",
+        finalFileLink: "",
+        demoNote: ""
+      };
+
+      if (!currentUser) {
+        const hashedPass = await hashPassword(rawPassword);
+        const userObj = { name: clientName, phone, business, passwordHash: hashedPass };
+        if (GOOGLE_SCRIPT_URL) {
+          try {
+            await callCloudApi({ action: "register", name: clientName, phone, business, password: hashedPass });
+          } catch (e) {}
+        }
+        const existsIdx = localUsers.findIndex(u => u.phone === phone);
+        if (existsIdx === -1) localUsers.push(userObj);
+        localStorage.setItem("ads_users", JSON.stringify(localUsers));
+        currentUser = { name: clientName, phone, business };
+        localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
+      }
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          await callCloudApi({ action: "new_order", ...newOrder });
+        } catch (e) {}
+      }
+
+      localOrders.unshift(newOrder);
+      localStorage.setItem("ads_orders", JSON.stringify(localOrders));
+
+      btn.disabled = false;
+      btn.textContent = "✅ অর্ডার ও A4 Invoice তৈরি করুন";
+      playTone(880, 0.12);
+      showReceiptModal(newOrder);
+    }
+
+    function showReceiptModal(ord) {
+      const modal = document.getElementById("app-modal");
+      const body = document.getElementById("modal-body");
+      const invCode = ord.invoiceNo || ("INV-" + ord.orderId);
+      const paySt = ord.paymentStatus || (ord.method === "Pay Later" ? "Pay Later (Due)" : "Submitted");
+
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div style="font-size:1rem; font-weight:800; color:#e9d5ff;">📄 Corporate A4 Invoice</div>
+          <button type="button" class="copy-btn" style="background:#334155; color:#fff;" onclick="document.getElementById('app-modal').classList.remove('open')">✕</button>
+        </div>
+
+        <div id="invoice-print-target" class="invoice-a4-sheet">
+          <div class="inv-corp-header">
+            <div class="inv-brand-box">
+              <div class="inv-logo-badge">
+                <svg width="28" height="20" viewBox="0 0 100 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 62L46 14C50 8 58 8 62 14L86 56C89 61 85 66 79 66H69C65 66 62 64 60 60L48 38L34 62C32 65 29 66 25 66H21C18 66 16 64 18 62Z" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" fill="none"/>
+                  <path d="M28 58L47 26L56 42L44 62H31" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+                <span style="font-family:'Plus Jakarta Sans',sans-serif; font-size:0.46rem; font-weight:800; letter-spacing:0.6px; color:#FFFFFF; line-height:1;">ADS SUITE</span>
+              </div>
+              <div>
+                <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.12rem; font-weight:800; color:#0046B8; line-height:1.15;">ADS SUITE</div>
+                <div style="font-size:0.72rem; color:#475569; font-weight:600;">Digital Growth &amp; Web Agency</div>
+                <div style="font-size:0.72rem; color:#0f172a; font-weight:700;">Office Phone: +8801411105900</div>
+              </div>
+            </div>
+            <div style="text-align:right; font-size:0.74rem; color:#0f172a;">
+              <div style="font-size:0.95rem; font-weight:800; color:#0046B8;">INVOICE (A4)</div>
+              <div><strong>Order #:</strong> ${escapeHtml(ord.orderId)}</div>
+              <div><strong>Invoice #:</strong> ${escapeHtml(invCode)}</div>
+              <div><strong>Date:</strong> ${escapeHtml(ord.date)}</div>
+            </div>
+          </div>
+
+          <div class="inv-meta-grid">
+            <div>
+              <div style="font-size:0.68rem; text-transform:uppercase; color:#64748b; font-weight:700;">Billed To</div>
+              <div style="font-weight:800; color:#0f172a;">${escapeHtml(ord.clientName)}</div>
+              <div style="color:#334155;">Mobile: ${escapeHtml(ord.phone)}</div>
+              ${ord.business ? `<div style="color:#334155;">Business: ${escapeHtml(ord.business)}</div>` : ""}
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.68rem; text-transform:uppercase; color:#64748b; font-weight:700;">Payment &amp; Status</div>
+              <div style="font-weight:700; color:#0f172a;">Method: ${escapeHtml(ord.method)}</div>
+              <div style="color:#334155;">TrxID: ${escapeHtml(ord.trxId)}</div>
+              <div style="font-weight:800; color:#059669;">Payment: ${escapeHtml(paySt)}</div>
+            </div>
+          </div>
+
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>Service &amp; Package</th>
+                <th style="text-align:right;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="font-weight:700; color:#0f172a;">${escapeHtml(ord.service)}</div>
+                  <div style="font-size:0.73rem; color:#475569;">${escapeHtml(ord.pkg)}</div>
+                </td>
+                <td style="text-align:right; font-weight:800; color:#0f172a;">${escapeHtml(ord.amount)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px dashed #cbd5e1; font-size:0.72rem; color:#475569;">
+            <span>Office Helpline: +8801411105900 • Payment No: 01600-005959</span>
+            <span style="font-weight:700; color:#0046B8;">ADS SUITE OFFICIAL</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn-primary" onclick="window.print()">🖨️ A4 PDF / Print</button>
+          <button type="button" class="btn-secondary" onclick="closeModalAndTrack()">কাজের ডেমো দেখুন →</button>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
+    function drawReceiptCanvas(ord) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#090d16";
+      ctx.fillRect(0, 0, 600, 720);
+
+      ctx.fillStyle = "#1e1b4b";
+      ctx.fillRect(24, 24, 552, 110);
+
+      ctx.fillStyle = "#c084fc";
+      ctx.font = "bold 34px sans-serif";
+      ctx.fillText("ADS SUITE", 48, 76);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "18px sans-serif";
+      ctx.fillText("Official Payment & Order Slip", 48, 108);
+
+      ctx.strokeStyle = "#9333ea";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, 552, 672);
+
+      const lines = [
+        ["Order ID:", ord.orderId],
+        ["Date:", ord.date],
+        ["Client Name:", ord.clientName],
+        ["Mobile:", ord.phone],
+        ["Business:", ord.business || "N/A"],
+        ["Service:", ord.service],
+        ["Package:", ord.pkg],
+        ["Amount Paid:", ord.amount],
+        ["Payment Method:", ord.method],
+        ["Transaction ID:", ord.trxId],
+        ["Status:", normalizeStatus(ord.status)]
+      ];
+
+      let y = 185;
+      lines.forEach(([k, v]) => {
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 19px sans-serif";
+        ctx.fillText(k, 48, y);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "19px sans-serif";
+        ctx.fillText(String(v).slice(0, 32), 235, y);
+        y += 42;
+      });
+
+      ctx.fillStyle = "#a3e635";
+      ctx.font = "16px sans-serif";
+      ctx.fillText("Helpline: +88 01411-105900 | Thank you for choosing ADS SUITE", 48, 665);
+    }
+
+    function downloadSlip(orderId) {
+      if (!canvas) return;
+      const link = document.createElement("a");
+      link.download = `${orderId}-Payment-Slip.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function closeModalAndTrack() {
+      document.getElementById("app-modal").classList.remove("open");
+      switchTab("tracking");
+    }
+
+    async function refreshOrdersFromCloud(silent = false) {
+      if (!GOOGLE_SCRIPT_URL) {
+        if (!silent) {
+          renderTracking();
+          renderAdmin();
+          playTone(700, 0.06);
+        }
+        return;
+      }
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL);
+        const json = await res.json();
+        if (json.status === "success" && Array.isArray(json.orders)) {
+          localOrders = json.orders.reverse();
+          localStorage.setItem("ads_orders", JSON.stringify(localOrders));
+          renderTracking();
+          renderAdmin();
+          if (!silent) playTone(750, 0.07);
+        }
+      } catch (e) {
+        if (!silent) alert("ক্লাউড সিঙ্ক করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ চেক করুন।");
+      }
+    }
+
+    function renderTracking() {
+      const container = document.getElementById("tracking-content");
+      if (!container) return;
+
+      if (!currentUser) {
+        container.innerHTML = `
+          <div class="glass-card centered-box pushable" style="text-align:center; padding:24px 16px;">
+            <div style="font-size:2rem; margin-bottom:8px;">🔒</div>
+            <h3 style="color:#c084fc; margin-bottom:6px;">প্রাইভেট অর্ডার ট্র্যাকিং ও ফাইনাল ফাইল</h3>
+            <p style="font-size:0.86rem; color:#94a3b8; margin-bottom:14px;">
+              প্রতিটি ক্লায়েন্টের কাজের ডেমো ও ফাইনাল ফাইল সম্পূর্ণ গোপনীয়। শুধুমাত্র আপনার নিজের অর্ডার দেখতে মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন।
+            </p>
+            <button type="button" class="btn-primary" style="margin-bottom:8px;" onclick="openAuthWithMode('login')">লগইন করুন →</button>
+            <button type="button" class="btn-secondary" onclick="openAuthWithMode('register')">নতুন অ্যাকাউন্ট খুলুন (রেজিস্ট্রেশন)</button>
+          </div>
+        `;
+        return;
+      }
+
+      const myOrders = localOrders.filter(o => String(o.phone).trim() === String(currentUser.phone).trim());
+
+      let html = `
+        <div class="glass-card pushable" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div style="font-weight:700; color:#f8fafc;">স্বাগতম, ${escapeHtml(currentUser.name)}</div>
+            <div style="font-size:0.78rem; color:#94a3b8;">মোবাইল: ${escapeHtml(currentUser.phone)}</div>
+          </div>
+          <button type="button" class="copy-btn pushable" style="background:#fb7185; color:#fff;" onclick="logoutClient()">Logout</button>
+        </div>
+      `;
+
+      if (myOrders.length === 0) {
+        html += `
+          <div class="glass-card centered-box pushable" style="text-align:center;">
+            <p style="color:#94a3b8; margin-bottom:12px;">আপনার নামে এখনো কোনো অর্ডার পাওয়া যায়নি। নতুন সার্ভিস অর্ডার করুন অথবা স্যাম্পল ভিউ পরীক্ষা করুন।</p>
+            <button type="button" class="btn-primary" style="margin-bottom:8px;" onclick="switchTab('order')">🚀 নতুন অর্ডার করুন</button>
+            <button type="button" class="btn-secondary" onclick="loadSampleDemoOrder()">🎨 স্যাম্পল ডেমো ও ফাইনাল ফাইল প্রিভিউ</button>
+          </div>
+        `;
+      } else {
+        html += `<div class="admin-orders-grid">` + myOrders.map(o => {
+          const st = normalizeStatus(o.status);
+          const hasDemo = o.demoLink && o.demoLink.trim() !== "";
+          const hasFinal = o.finalFileLink && o.finalFileLink.trim() !== "";
+          const hasNote = o.demoNote && o.demoNote.trim() !== "";
+
+          return `
+            <div class="glass-card pushable">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-weight:800; color:#22d3ee;">${escapeHtml(o.orderId)}</span>
+                <span class="status-badge st-${st}">${st}</span>
+              </div>
+              <div style="font-weight:700; font-size:0.96rem; color:#f8fafc;">${escapeHtml(o.service)}</div>
+              <div style="font-size:0.8rem; color:#94a3b8;">প্যাকেজ: ${escapeHtml(o.pkg)} | পেমেন্ট: ${escapeHtml(o.amount)} (${escapeHtml(o.method)})</div>
+              <div style="font-size:0.78rem; color:#64748b; margin-top:2px;">TrxID: ${escapeHtml(o.trxId)} | তারিখ: ${escapeHtml(o.date)}</div>
+
+              <div class="demo-box">
+                <div style="font-size:0.82rem; font-weight:700; color:#e9d5ff;">📂 কাজের ডেমো ও ফাইনাল ফাইল</div>
+                ${(hasDemo || hasFinal || hasNote) ? `
+                  <div style="font-size:0.82rem; color:#f1f5f9; margin-top:4px;">${escapeHtml(o.demoNote || "আপনার কাজের আপডেট যুক্ত করা হয়েছে।")}</div>
+                  <div class="demo-actions">
+                    ${hasDemo ? `<a class="demo-btn" href="${escapeHtml(o.demoLink)}" target="_blank" rel="noopener noreferrer">👁️ কাজের ডেমো দেখুন ↗</a>` : ""}
+                    ${hasFinal ? `<a class="final-file-btn" href="${escapeHtml(o.finalFileLink)}" target="_blank" rel="noopener noreferrer">📥 ফাইনাল ফাইল ডাউনলোড ↗</a>` : ""}
+                  </div>
+                ` : `
+                  <div style="font-size:0.79rem; color:#94a3b8; margin-top:4px;">
+                    ${st === "Cancelled" ? "এই অর্ডারটি বাতিল করা হয়েছে। বিস্তারিত জানতে WhatsApp-এ যোগাযোগ করুন।" : "আমাদের টিম আপনার প্রজেক্ট নিয়ে কাজ করছে। ডেমো ও ফাইনাল ফাইল আপলোড হলে এখানেই পাবেন।"}
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function loadSampleDemoOrder() {
+      if (!currentUser) return;
+      const sampleOrder = {
+        date: new Date().toLocaleDateString("en-GB"),
+        orderId: "ADS-DEMO01",
+        clientName: currentUser.name,
+        phone: currentUser.phone,
+        business: currentUser.business || "ADS SUITE Client",
+        service: "Facebook & Instagram Ads",
+        pkg: "Basic Campaign Setup (৳৫০০)",
+        amount: "500 BDT",
+        method: "bKash",
+        trxId: "DEMO8899TX",
+        details: "Sample live campaign & final file delivery preview",
+        status: "Completed",
+        demoLink: "https://wa.me/8801411105900",
+        finalFileLink: "https://drive.google.com/",
+        demoNote: "আপনার ক্যাম্পেইন ডেমো এবং ফাইনাল রিপোর্ট ফাইল প্রস্তুত হয়েছে! নিচের বাটন থেকে দেখে নিন।"
+      };
+      localOrders.unshift(sampleOrder);
+      localStorage.setItem("ads_orders", JSON.stringify(localOrders));
+      playTone(820, 0.09);
+      renderTracking();
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      playTone(620, 0.05);
+      renderAuth();
+    }
+
+    function renderAuth() {
+      const container = document.getElementById("auth-container");
+      if (!container) return;
+
+      if (currentUser) {
+        container.innerHTML = `
+          <div class="glass-card centered-box pushable" style="text-align:center; padding:24px;">
+            <div style="font-size:2rem; margin-bottom:6px;">✅</div>
+            <h3 style="color:#c084fc;">আপনি লগইন অবস্থায় আছেন</h3>
+            <p style="font-size:0.88rem; color:#cbd5e1; margin:6px 0 14px;">নাম: <b>${escapeHtml(currentUser.name)}</b> | মোবাইল: <b>${escapeHtml(currentUser.phone)}</b></p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="btn-primary" onclick="switchTab('tracking')">আমার ডেমো দেখুন</button>
+              <button type="button" class="btn-secondary" style="border-color:#fb7185; color:#fda4af;" onclick="logoutClient()">Logout</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const switcherHtml = `
+        <div class="auth-switch-bar">
+          <button type="button" class="auth-switch-btn ${authMode === "login" ? "active" : ""}" onclick="setAuthMode('login')">🔑 লগইন</button>
+          <button type="button" class="auth-switch-btn ${authMode === "register" ? "active" : ""}" onclick="setAuthMode('register')">📝 নতুন রেজিস্ট্রেশন</button>
+        </div>
+      `;
+
+      if (authMode === "login") {
+        container.innerHTML = `
+          ${switcherHtml}
+          <div class="glass-card centered-box pushable">
+            <div class="sec-title" style="margin-top:0;"><span>ক্লায়েন্ট লগইন</span></div>
+            <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:12px;">মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে আপনার প্রাইভেট ড্যাশবোর্ডে লগইন করুন।</p>
+            <div class="form-group">
+              <label for="login-phone">মোবাইল নম্বর</label>
+              <input type="tel" id="login-phone" class="form-control" placeholder="01XXXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="login-pass">পাসওয়ার্ড</label>
+              <input type="password" id="login-pass" class="form-control" placeholder="আপনার পাসওয়ার্ড দিন" />
+            </div>
+            <button type="button" class="btn-primary" onclick="handleLogin()">লগইন করুন →</button>
+            <div class="auth-link-row">
+              এখনো অ্যাকাউন্ট নেই?
+              <button type="button" class="auth-link-btn" onclick="setAuthMode('register')">নতুন রেজিস্ট্রেশন করুন</button>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          ${switcherHtml}
+          <div class="glass-card centered-box pushable">
+            <div class="sec-title" style="margin-top:0;"><span>নতুন ক্লায়েন্ট রেজিস্ট্রেশন</span></div>
+            <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:12px;">নতুন ক্লায়েন্ট হলে নিচের তথ্য দিয়ে আপনার প্রাইভেট অ্যাকাউন্ট তৈরি করুন।</p>
+            <div class="form-group">
+              <label for="reg-name">আপনার নাম *</label>
+              <input type="text" id="reg-name" class="form-control" placeholder="আপনার পূর্ণ নাম" />
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">মোবাইল নম্বর *</label>
+              <input type="tel" id="reg-phone" class="form-control" placeholder="01XXXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="reg-biz">প্রতিষ্ঠান / পেজের নাম</label>
+              <input type="text" id="reg-biz" class="form-control" placeholder="আপনার ব্যবসার নাম" />
+            </div>
+            <div class="form-group">
+              <label for="reg-pass">পাসওয়ার্ড সেট করুন *</label>
+              <input type="password" id="reg-pass" class="form-control" placeholder="কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড" />
+            </div>
+            <button type="button" class="btn-primary" onclick="handleRegister()">রেজিস্ট্রেশন সম্পন্ন করুন →</button>
+            <div class="auth-link-row">
+              আগেই অ্যাকাউন্ট খোলা আছে?
+              <button type="button" class="auth-link-btn" onclick="setAuthMode('login')">লগইন করুন</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function handleLogin() {
+      const phone = document.getElementById("login-phone").value.trim();
+      const password = document.getElementById("login-pass").value.trim();
+      if (!phone || !password) {
+        alert("মোবাইল নম্বর ও পাসওয়ার্ড দিন।");
+        return;
+      }
+
+      const hashed = await hashPassword(password);
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          const res = await callCloudApi({ action: "login", phone, password: hashed });
+          if (res && res.status === "success") {
+            currentUser = res.user;
+            localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
+            await refreshOrdersFromCloud(true);
+            playTone(760, 0.09);
+            switchTab("tracking");
+            return;
+          } else if (res && res.status === "error") {
+            alert(res.message || "মোবাইল নম্বর বা পাসওয়ার্ড ভুল হয়েছে!");
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const found = localUsers.find(
+        u => u.phone === phone && (u.passwordHash === hashed || u.password === password)
+      );
+      if (found) {
+        currentUser = { name: found.name, phone: found.phone, business: found.business };
+        localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
+        playTone(760, 0.09);
+        switchTab("tracking");
+      } else {
+        alert("মোবাইল নম্বর বা পাসওয়ার্ড ভুল হয়েছে! নতুন হলে 'নতুন রেজিস্ট্রেশন' ট্যাবে গিয়ে অ্যাকাউন্ট খুলুন।");
+      }
+    }
+
+    async function handleRegister() {
+      const name = document.getElementById("reg-name").value.trim();
+      const phone = document.getElementById("reg-phone").value.trim();
+      const business = document.getElementById("reg-biz").value.trim();
+      const password = document.getElementById("reg-pass").value.trim();
+
+      if (!name || !/^01[3-9]\d{8}$/.test(phone) || password.length < 4) {
+        alert("সঠিক নাম, ১১ সংখ্যার মোবাইল নম্বর (01XXXXXXXXX) এবং কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড দিন।");
+        return;
+      }
+
+      const hashed = await hashPassword(password);
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          const res = await callCloudApi({ action: "register", name, phone, business, password: hashed });
+          if (res && res.status === "exists") {
+            alert(res.message);
+            setAuthMode("login");
+            return;
+          }
+          if (res && res.status === "success") {
+            currentUser = res.user;
+            localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
+            playTone(800, 0.09);
+            switchTab("tracking");
+            return;
+          }
+        } catch (e) {}
+      }
+
+      if (localUsers.some(u => u.phone === phone)) {
+        alert("এই নম্বর দিয়ে আগেই রেজিস্ট্রেশন করা আছে! এখন লগইন করুন।");
+        setAuthMode("login");
+        return;
+      }
+
+      localUsers.push({ name, phone, business, passwordHash: hashed });
+      localStorage.setItem("ads_users", JSON.stringify(localUsers));
+      currentUser = { name, phone, business };
+      localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
+      playTone(800, 0.09);
+      switchTab("tracking");
+    }
+
+    function logoutClient() {
+      currentUser = null;
+      localStorage.removeItem("ads_current_user");
+      playTone(420, 0.07);
+      renderTracking();
+      renderAuth();
+    }
+
+    function renderAdmin() {
+      const container = document.getElementById("admin-container");
+      if (!container) return;
+
+      if (!isAdminLoggedIn) {
+        container.innerHTML = `
+          <div class="glass-card centered-box pushable" style="text-align:center; padding:24px 16px;">
+            <div style="font-size:2rem; margin-bottom:6px;">🛡️</div>
+            <h3 style="color:#c084fc; margin-bottom:8px;">Admin Control Dashboard</h3>
+            <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:12px;">সব ক্লায়েন্টের অর্ডার ম্যানেজ করতে এবং কাজের ডেমো ও ফাইনাল ফাইল প্রদান করতে অ্যাডমিন পাসওয়ার্ড দিন।</p>
+            <div class="form-group">
+              <input type="password" id="admin-pass-input" class="form-control" placeholder="Admin Password দিন" />
+            </div>
+            <button type="button" class="btn-primary" onclick="loginAdmin()">Admin Login →</button>
+          </div>
+        `;
+        return;
+      }
+
+      const filtered = adminStatusFilter === "ALL"
+        ? localOrders
+        : localOrders.filter(o => normalizeStatus(o.status) === adminStatusFilter);
+
+      let html = `
+        <div class="sec-title">
+          <span>Admin Dashboard (${filtered.length} / ${localOrders.length})</span>
+          <button type="button" class="copy-btn pushable" style="background:#fb7185; color:#fff;" onclick="logoutAdmin()">Exit Admin</button>
+        </div>
+
+        <div class="admin-toolbar">
+          ${["ALL", "Pending", "Processing", "Completed", "Cancelled"].map(st => `
+            <button type="button" class="copy-btn" style="background:${adminStatusFilter === st ? "#9333ea" : "#1e293b"}; color:#fff;" onclick="setAdminFilter('${st}')">${st}</button>
+          `).join("")}
+        </div>
+      `;
+
+      if (filtered.length === 0) {
+        html += `<div class="glass-card"><p style="color:#94a3b8;">এই ক্যাটাগরিতে কোনো অর্ডার নেই।</p></div>`;
+      } else {
+        html += `<div class="admin-orders-grid">` + filtered.map(o => {
+          const realIdx = localOrders.findIndex(item => item.orderId === o.orderId);
+          const st = normalizeStatus(o.status);
+
+          return `
+            <div class="glass-card pushable">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <strong style="color:#c084fc;">${escapeHtml(o.orderId)}</strong>
+                <span class="status-badge st-${st}">${st}</span>
+              </div>
+              <div style="font-size:0.88rem; color:#f8fafc;"><b>${escapeHtml(o.clientName)}</b> (${escapeHtml(o.phone)})</div>
+              <div style="font-size:0.8rem; color:#94a3b8; margin-bottom:4px;">${escapeHtml(o.service)} — ${escapeHtml(o.amount)} | Trx: ${escapeHtml(o.trxId)}</div>
+              ${o.details ? `<div style="font-size:0.78rem; color:#cbd5e1; background:rgba(15,23,42,0.8); padding:6px 8px; border-radius:8px; margin-bottom:8px;">নির্দেশনা: ${escapeHtml(o.details)}</div>` : ""}
+
+              <div class="form-group">
+                <label>অর্ডার স্ট্যাটাস আপডেট</label>
+                <select id="adm-st-${realIdx}" class="form-control">
+                  <option value="Pending" ${st === "Pending" ? "selected" : ""}>Pending</option>
+                  <option value="Processing" ${st === "Processing" ? "selected" : ""}>Processing</option>
+                  <option value="Completed" ${st === "Completed" ? "selected" : ""}>Completed</option>
+                  <option value="Cancelled" ${st === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>কাজের ডেমো লিংক (Preview / Demo URL)</label>
+                <input type="url" id="adm-link-${realIdx}" class="form-control" value="${escapeHtml(o.demoLink || "")}" placeholder="https://..." />
+              </div>
+              <div class="form-group">
+                <label>ফাইনাল ফাইল লিংক (Google Drive / Download URL)</label>
+                <input type="url" id="adm-final-${realIdx}" class="form-control" value="${escapeHtml(o.finalFileLink || "")}" placeholder="https://drive.google.com/..." />
+              </div>
+              <div class="form-group">
+                <label>ক্লায়েন্টের জন্য নোট / নির্দেশনা</label>
+                <input type="text" id="adm-note-${realIdx}" class="form-control" value="${escapeHtml(o.demoNote || "")}" placeholder="কাজের আপডেট বা নির্দেশনা লিখুন..." />
+              </div>
+              <button type="button" class="btn-primary" onclick="saveAdminOrder(${realIdx})">💾 সেভ ও ক্লায়েন্টকে ডেলিভারি দিন</button>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function setAdminFilter(st) {
+      adminStatusFilter = st;
+      renderAdmin();
+    }
+
+    function loginAdmin() {
+      const val = document.getElementById("admin-pass-input").value;
+      if (val === "ADS@2026") {
+        isAdminLoggedIn = true;
+        sessionStorage.setItem("ads_admin_auth", "true");
+        playTone(760, 0.09);
+        renderAdmin();
+      } else {
+        alert("ভুল Admin পাসওয়ার্ড!");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      sessionStorage.removeItem("ads_admin_auth");
+      renderAdmin();
+    }
+
+    async function saveAdminOrder(idx) {
+      const ord = localOrders[idx];
+      if (!ord) return;
+
+      const status = document.getElementById(`adm-st-${idx}`).value;
+      const demoLink = document.getElementById(`adm-link-${idx}`).value.trim();
+      const finalFileLink = document.getElementById(`adm-final-${idx}`).value.trim();
+      const demoNote = document.getElementById(`adm-note-${idx}`).value.trim();
+
+      ord.status = status;
+      ord.demoLink = demoLink;
+      ord.finalFileLink = finalFileLink;
+      ord.demoNote = demoNote;
+      localStorage.setItem("ads_orders", JSON.stringify(localOrders));
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          await callCloudApi({
+            action: "update_order",
+            orderId: ord.orderId,
+            status,
+            demoLink,
+            finalFileLink,
+            demoNote
+          });
+        } catch (e) {}
+      }
+
+      playTone(840, 0.09);
+      renderAdmin();
+      alert(`Order ${ord.orderId} (${status}) আপডেট হয়েছে এবং ক্লায়েন্টের ড্যাশবোর্ডে ডেমো ও ফাইনাল ফাইল যুক্ত হয়েছে!`);
+    }
+  </script>
+</body>
+</html>
