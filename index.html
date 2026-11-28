@@ -3164,11 +3164,10 @@
 
         <nav class="main-nav-row" aria-label="Main Navigation">
           <button type="button" class="nav-btn active" data-nav="home" onclick="goToView('home')">Home</button>
-          <button type="button" class="nav-btn" data-nav="service" onclick="goToView('service')">Service</button>
-          <button type="button" class="nav-btn" data-nav="portfolio" onclick="goToView('portfolio')">Portfolio</button>
-          <button type="button" class="nav-btn" data-nav="contact" onclick="goToView('contact')">Contact</button>
+          <button type="button" class="nav-btn" data-nav="service" onclick="openOptionPopup('service')">Service</button>
+          <button type="button" class="nav-btn" data-nav="contact" onclick="openOptionPopup('contact')">Contact</button>
           <button type="button" class="nav-btn" data-nav="tracking" onclick="goToView('tracking')">Tracking</button>
-          <button type="button" class="nav-btn" data-nav="login" onclick="goToView('login')">Login</button>
+          <button type="button" class="nav-btn" data-nav="login" onclick="openLoginOrSignupPopup()">Signup</button>
           <button type="button" class="nav-btn" data-nav="admin" onclick="goToView('admin')">Admin</button>
           <button type="button" class="nav-btn order-standout-btn" data-tab="order" onclick="goToView('order')">🚀 অর্ডার</button>
         </nav>
@@ -3526,10 +3525,6 @@
               <label for="ord-phone">মোবাইল নম্বর (লগইন ও ট্র্যাকিং আইডি) *</label>
               <input type="tel" id="ord-phone" class="form-control" placeholder="01XXXXXXXXX" />
             </div>
-            <div class="form-group">
-              <label for="ord-business">বইয়ের নাম / প্রতিষ্ঠানের নাম</label>
-              <input type="text" id="ord-business" class="form-control" placeholder="যেমন: মডার্ন ফ্যাশন বিডি" />
-            </div>
             <div class="form-group" id="ord-pass-wrap">
               <label for="ord-password">একটি পাসওয়ার্ড সেট করুন (পরে কাজের ডেমো দেখতে লাগবে) *</label>
               <input type="password" id="ord-password" class="form-control" placeholder="কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড" />
@@ -3652,9 +3647,8 @@
       <footer class="footer-copy common-agency-footer">
         <div class="footer-nav-row" aria-label="Footer Navigation Row">
           <button type="button" class="footer-row-link" onclick="switchTab('services')">Home</button>
-          <button type="button" class="footer-row-link" onclick="jumpToSection('services')">Service</button>
-          <button type="button" class="footer-row-link" onclick="jumpToSection('portfolio')">Portfolio</button>
-          <button type="button" class="footer-row-link" onclick="jumpToSection('contact')">Contact</button>
+          <button type="button" class="footer-row-link" onclick="openOptionPopup('service')">Service</button>
+          <button type="button" class="footer-row-link" onclick="openOptionPopup('contact')">Contact</button>
           <button type="button" class="footer-row-link" onclick="switchTab('auth')">Login / Registration</button>
           <button type="button" class="footer-row-link" onclick="switchTab('admin')">Admin</button>
         </div>
@@ -4123,36 +4117,55 @@
       `;
 
       if (key === "service") {
-        body.innerHTML = closeHeader("📢 Our Services") + `
-          <div style="display:flex; flex-direction:column; gap:8px; max-height:60vh; overflow-y:auto;">
-            ${SERVICES.map((s, idx) => `
-              <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:9px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <div>
-                  <div style="font-size:0.85rem; font-weight:700; color:#f8fafc;">${s.icon} ${escapeHtml(s.name)}</div>
-                  <div style="font-size:0.74rem; color:#6ee7b7;">${escapeHtml(s.basicPrice)} থেকে শুরু</div>
-                </div>
-                <button type="button" class="copy-btn order-standout-btn" onclick="document.getElementById('app-modal').classList.remove('open'); quickOrder(${idx});">অর্ডার</button>
+        const courseNames = [
+          "Computer Office Application",
+          "Computer Operation Level 2",
+          "Computer Operation Level 3",
+          "IT Support Level 3",
+          "Graphic Design",
+          "Facebook & Instagram Ads",
+          "Google Ads Management",
+          "Social Media Management",
+          "Facebook Page Setup",
+          "Landing Page Design",
+          "Data Entry",
+          "Content Writing",
+          "Video Editing"
+        ];
+        body.innerHTML = closeHeader("📚 আমাদের কোর্স ও সার্ভিসসমূহ") + `
+          <div style="display:flex; flex-direction:column; gap:7px; max-height:60vh; overflow-y:auto;">
+            ${courseNames.map((cname) => `
+              <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:9px 12px; font-size:0.88rem; font-weight:700; color:#f8fafc;">
+                • ${escapeHtml(cname)}
               </div>
             `).join("")}
           </div>
         `;
-      } else if (key === "portfolio") {
-        body.innerHTML = closeHeader("💼 Portfolio") + `
-          <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">আমাদের সম্পন্নকৃত কাজ ও প্রজেক্টসমূহ:</p>
-          <div style="display:flex; flex-direction:column; gap:8px; font-size:0.8rem; color:#e2e8f0;">
-            <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.28); border-radius:10px; padding:9px;">• Facebook &amp; Instagram Sales &amp; Message Campaigns</div>
-            <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.28); border-radius:10px; padding:9px;">• Responsive Landing Pages &amp; Brand Creatives</div>
-            <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.28); border-radius:10px; padding:9px;">• Short Promo Videos, Content &amp; Data Sheet Solutions</div>
-          </div>
-        `;
       } else if (key === "contact") {
-        body.innerHTML = closeHeader("📞 Contact") + `
-          <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">সরাসরি যোগাযোগ করতে নিচের মাধ্যম ব্যবহার করুন:</p>
-          <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:10px; font-size:0.82rem; color:#f8fafc; margin-bottom:12px;">
-            <div><strong>WhatsApp / Phone:</strong> +8801411105900</div>
-            <div style="margin-top:4px;"><strong>bKash / Nagad:</strong> 01600-005959</div>
+        body.innerHTML = closeHeader("📞 যোগাযোগ (Contact)") + `
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem; color:#f8fafc;">
+            <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.35); border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <div style="font-size:0.74rem; color:#94a3b8;">📱 মোবাইল নম্বর</div>
+                <div style="font-weight:800; color:#a3e635;">+8801411105900</div>
+              </div>
+              <a href="tel:+8801411105900" class="copy-btn" style="text-decoration:none;">কল করুন</a>
+            </div>
+            <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(16,185,129,0.4); border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <div style="font-size:0.74rem; color:#94a3b8;">💬 WhatsApp</div>
+                <div style="font-weight:800; color:#6ee7b7;">+8801411105900</div>
+              </div>
+              <a href="https://wa.me/8801411105900?text=Assalamu%20Alaikum%20ADS%20SUITE" target="_blank" rel="noopener noreferrer" class="copy-btn" style="text-decoration:none;">WhatsApp</a>
+            </div>
+            <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(96,165,250,0.45); border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <div style="font-size:0.74rem; color:#94a3b8;">🌐 Facebook</div>
+                <div style="font-weight:800; color:#93c5fd;">ADS SUITE Official</div>
+              </div>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="copy-btn" style="background:#3b82f6; color:#fff; text-decoration:none;">Facebook</a>
+            </div>
           </div>
-          <a href="https://wa.me/8801411105900?text=Assalamu%20Alaikum%20ADS%20SUITE" target="_blank" rel="noopener noreferrer" class="btn-primary order-standout-btn" style="display:block; text-align:center; text-decoration:none;">WhatsApp-এ মেসেজ দিন →</a>
         `;
       } else if (key === "tracking") {
         renderTracking();
@@ -4241,6 +4254,28 @@
       if (tabName === "auth") renderAuth();
       if (tabName === "admin") renderAdmin();
       if (tabName === "order") prefillOrderUser();
+    }
+
+    function openLoginOrSignupPopup() {
+      playTone(620, 0.05);
+      const modal = document.getElementById("app-modal");
+      const body = document.getElementById("modal-body");
+      if (!modal || !body) {
+        switchTab("auth");
+        return;
+      }
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div style="font-size:1.05rem; font-weight:800; color:#e9d5ff;">🔐 অ্যাকাউন্ট অপশন</div>
+          <button type="button" class="copy-btn" style="background:#334155; color:#fff;" onclick="document.getElementById('app-modal').classList.remove('open')">✕</button>
+        </div>
+        <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:14px;">আপনি কী করতে চান তা বেছে নিন:</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn-primary" onclick="document.getElementById('app-modal').classList.remove('open'); openAuthWithMode('login');">🔑 Login (আগেই অ্যাকাউন্ট আছে)</button>
+          <button type="button" class="btn-secondary" onclick="document.getElementById('app-modal').classList.remove('open'); openAuthWithMode('register');">📝 Signup (নতুন রেজিস্ট্রেশন করুন)</button>
+        </div>
+      `;
+      modal.classList.add("open");
     }
 
     function openAuthWithMode(mode) {
@@ -4587,7 +4622,6 @@
       if (currentUser) {
         document.getElementById("ord-name").value = currentUser.name || "";
         document.getElementById("ord-phone").value = currentUser.phone || "";
-        document.getElementById("ord-business").value = currentUser.business || "";
         passWrap.style.display = "none";
       } else {
         passWrap.style.display = "block";
@@ -4649,7 +4683,7 @@
       const details = document.getElementById("ord-details").value.trim();
       const clientName = document.getElementById("ord-name").value.trim();
       const phone = document.getElementById("ord-phone").value.trim();
-      const business = document.getElementById("ord-business").value.trim();
+      const business = "";
       const rawPassword = document.getElementById("ord-password").value.trim();
       const amount = document.getElementById("ord-amount").value;
       const isPayLater = Boolean(document.getElementById("ord-pay-later")?.checked);
@@ -4733,7 +4767,6 @@
         `Invoice: ${invCode}\n` +
         `নাম: ${ord.clientName}\n` +
         `মোবাইল: ${ord.phone}\n` +
-        `প্রতিষ্ঠান: ${ord.business || "N/A"}\n` +
         `সার্ভিস: ${ord.service}\n` +
         `প্যাকেজ: ${ord.pkg}\n` +
         `পরিমাণ: ${ord.amount}\n` +
@@ -4778,7 +4811,7 @@
               <div style="font-size:0.68rem; text-transform:uppercase; color:#64748b; font-weight:700;">Billed To</div>
               <div style="font-weight:800; color:#0f172a;">${escapeHtml(ord.clientName)}</div>
               <div style="color:#334155;">Mobile: ${escapeHtml(ord.phone)}</div>
-              ${ord.business ? `<div style="color:#334155;">Business: ${escapeHtml(ord.business)}</div>` : ""}
+              
             </div>
             <div style="text-align:right;">
               <div style="font-size:0.68rem; text-transform:uppercase; color:#64748b; font-weight:700;">Payment &amp; Status</div>
@@ -5115,7 +5148,7 @@
             <div style="background:rgba(9,13,22,0.88); border:1px solid rgba(148,163,184,0.22); border-radius:12px; padding:11px 12px; font-size:0.82rem; color:#e2e8f0; margin-bottom:12px;">
               <div><strong>নাম:</strong> ${escapeHtml(currentUser.name)}</div>
               <div><strong>মোবাইল:</strong> ${escapeHtml(currentUser.phone)}</div>
-              ${currentUser.business ? `<div><strong>প্রতিষ্ঠান:</strong> ${escapeHtml(currentUser.business)}</div>` : ""}
+              
               <div style="color:#6ee7b7; margin-top:4px;"><strong>তথ্য সেভ হয়েছে:</strong> ব্রাউজার স্টোরেজে লগইন প্রোফাইল ও হিস্ট্রি সংরক্ষিত আছে</div>
             </div>
             ${myLogs.length > 0 ? `
@@ -5210,10 +5243,6 @@
               <input type="tel" id="reg-phone" class="form-control" placeholder="01XXXXXXXXX" />
             </div>
             <div class="form-group">
-              <label for="reg-biz">বইয়ের নাম / প্রতিষ্ঠানের নাম</label>
-              <input type="text" id="reg-biz" class="form-control" placeholder="আপনার ব্যবসার নাম" />
-            </div>
-            <div class="form-group">
               <label for="reg-pass">পাসওয়ার্ড সেট করুন *</label>
               <input type="password" id="reg-pass" class="form-control" placeholder="কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড" />
             </div>
@@ -5285,43 +5314,51 @@
       const hashed = await hashPassword(password);
       const normInputPhone = normalizeBdPhone(phone);
 
+      const foundLocal = localUsers.find(
+        u => (String(u.phone || "").trim() === phone || (normInputPhone && normalizeBdPhone(u.phone) === normInputPhone)) &&
+             (u.passwordHash === hashed || u.password === password || u.password === hashed)
+      );
+
+      if (foundLocal) {
+        currentUser = { name: foundLocal.name || "Client", phone: foundLocal.phone, business: foundLocal.business || "" };
+        localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
+        await recordLoginActivity(currentUser, "login");
+        playTone(760, 0.09);
+        switchTab("tracking");
+        return;
+      }
+
       if (GOOGLE_SCRIPT_URL) {
         try {
           const res = await callCloudApi({ action: "login", phone, password: hashed, plainPassword: password });
-          if (res && res.status === "success") {
-            currentUser = res.user;
+          if (res && res.status === "success" && res.user) {
+            currentUser = {
+              name: res.user.name || "Client",
+              phone: res.user.phone || phone,
+              business: res.user.business || ""
+            };
             localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
+            const idx = localUsers.findIndex(u => String(u.phone || "").trim() === String(currentUser.phone || "").trim());
+            const entry = { name: currentUser.name, phone: currentUser.phone, business: currentUser.business, passwordHash: hashed };
+            if (idx === -1) localUsers.push(entry);
+            else localUsers[idx] = { ...localUsers[idx], ...entry };
+            localStorage.setItem("ads_users", JSON.stringify(localUsers));
             await recordLoginActivity(currentUser, "login");
             await refreshOrdersFromCloud(true);
             playTone(760, 0.09);
             switchTab("tracking");
             return;
-          } else if (res && res.status === "error") {
-            alert(res.message || "ভুল ফোন নম্বর বা পাসওয়ার্ড!");
-            return;
           }
         } catch (e) {}
       }
 
-      const found = localUsers.find(
-        u => (String(u.phone || "").trim() === phone || (normInputPhone && normalizeBdPhone(u.phone) === normInputPhone)) &&
-             (u.passwordHash === hashed || u.password === password || u.password === hashed)
-      );
-      if (found) {
-        currentUser = { name: found.name, phone: found.phone, business: found.business };
-        localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
-        await recordLoginActivity(currentUser, "login");
-        playTone(760, 0.09);
-        switchTab("tracking");
-      } else {
-        alert("মোবাইল নম্বর বা পাসওয়ার্ড ভুল হয়েছে! নতুন হলে 'নতুন রেজিস্ট্রেশন' ট্যাবে গিয়ে অ্যাকাউন্ট খুলুন।");
-      }
+      alert("মোবাইল নম্বর বা পাসওয়ার্ড ভুল হয়েছে! আগে রেজিস্ট্রেশন করা না থাকলে 'নতুন রেজিস্ট্রেশন' থেকে অ্যাকাউন্ট তৈরি করুন।");
     }
 
     async function handleRegister() {
       const name = document.getElementById("reg-name").value.trim();
       const phone = document.getElementById("reg-phone").value.trim();
-      const business = document.getElementById("reg-biz").value.trim();
+      const business = "";
       const password = document.getElementById("reg-pass").value.trim();
 
       if (!name || !phone || !password) {
