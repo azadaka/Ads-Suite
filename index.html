@@ -3378,6 +3378,14 @@
           </div>
         </div>
 
+        <div class="pricing-section-wrap" id="sec-all-packages">
+          <div class="sec-title">
+            <span>সার্ভিস ও প্যাকেজ তালিকা (Basic • Standard • Premium)</span>
+          </div>
+          <div class="pricing-service-selector" id="pricing-service-selector"></div>
+          <div id="pricing-cards-display"></div>
+        </div>
+
         <div class="trust-why-box pushable">
           <div class="trust-why-title">কেন আমাদের এখানেই মানুষ কাজ করবে?</div>
           <p class="trust-why-text">
@@ -3922,12 +3930,36 @@
           "Voiceover / Music",
           "2 Revisions"
         ],
+        premiumPrice: "৳১,৮০০",
+        premiumFeatures: [
+          "60 Seconds Full Promo Video",
+          "AI / Human Presenter + Custom Script",
+          "Motion Graphics & Sound Design",
+          "Unlimited Revisions"
+        ],
         packages: [
           { label: "Basic Package (৳৬৫০)", amount: "650 BDT" },
-          { label: "Standard Package (৳১,১০০)", amount: "1100 BDT" }
+          { label: "Standard Package (৳১,১০০)", amount: "1100 BDT" },
+          { label: "Premium Package (৳১,৮০০)", amount: "1800 BDT" }
         ]
       }
     ];
+
+    SERVICES.forEach((s) => {
+      if (!s.premiumPrice) {
+        const stdNum = parseInt(String(s.standardPrice || "1000").replace(/[^\d]/g, ""), 10) || 1000;
+        const premNum = Math.round(stdNum * 1.5);
+        s.premiumPrice = "৳" + premNum.toLocaleString("en-US");
+        s.premiumFeatures = [
+          ...(s.standardFeatures || []).slice(0, 3),
+          "Priority Support & Extra Revisions",
+          "Complete Delivery & Optimization"
+        ];
+        if (s.packages && s.packages.length < 3) {
+          s.packages.push({ label: `Premium Package (${s.premiumPrice})`, amount: `${premNum} BDT` });
+        }
+      }
+    });
 
     let selectedPayment = "bKash";
     let isAdminLoggedIn = sessionStorage.getItem("ads_admin_auth") === "true";
@@ -4042,6 +4074,7 @@
       }
       updateLiveWorkCounts();
       renderServices();
+      renderPricingCards();
       updateCloudBadge();
       prefillOrderUser();
       renderTracking();
@@ -4307,6 +4340,8 @@
     }
 
     function renderPricingCards() {
+      const tabsEl = document.getElementById("pricing-service-selector");
+      const displayEl = document.getElementById("pricing-cards-display");
       if (!tabsEl || !displayEl) return;
 
       tabsEl.innerHTML = SERVICES.map((s, idx) => `
@@ -4325,7 +4360,7 @@
           <span class="srv-price">${escapeHtml(s.priceTag)}</span>
         </div>
 
-        <div class="pricing-pair-grid">
+        <div class="pricing-pair-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
           <!-- Basic Card -->
           <div class="uniform-price-card pushable">
             <div>
@@ -4354,6 +4389,21 @@
               </ul>
             </div>
             <button type="button" class="btn-primary" onclick="orderSpecificPackage(${activePricingIdx}, 1)">Standard অর্ডার করুন →</button>
+          </div>
+
+          <!-- Premium Card -->
+          <div class="uniform-price-card pushable" style="border-color: rgba(245, 158, 11, 0.55);">
+            <div>
+              <div class="upc-tier-row">
+                <span class="upc-tier-badge" style="background:rgba(245,158,11,0.2); color:#fcd34d; border-color:rgba(245,158,11,0.5);">Premium</span>
+                <span style="font-size:0.74rem; color:#fbbf24; font-weight:700;">Pro</span>
+              </div>
+              <div class="upc-price" style="color:#fbbf24;">${escapeHtml(s.premiumPrice)}</div>
+              <ul class="upc-features">
+                ${(s.premiumFeatures || []).map(f => `<li><span class="upc-check">✓</span><span>${escapeHtml(f)}</span></li>`).join("")}
+              </ul>
+            </div>
+            <button type="button" class="btn-primary" onclick="orderSpecificPackage(${activePricingIdx}, 2)">Premium অর্ডার করুন →</button>
           </div>
         </div>
       `;
@@ -5352,7 +5402,7 @@
         } catch (e) {}
       }
 
-      alert("মোবাইল নম্বর বা পাসওয়ার্ড ভুল হয়েছে! আগে রেজিস্ট্রেশন করা না থাকলে 'নতুন রেজিস্ট্রেশন' থেকে অ্যাকাউন্ট তৈরি করুন।");
+      alert("মোবাইল নম্বর বা পাসওয়ার্ড ভুল হয়েছে! আগে রেজিস্ট্রেশন করা না থাকলে 'নতুন রেজিস্ট্রেশন' থেকে অ্যাকাউন্ট খুলুন।");
     }
 
     async function handleRegister() {
