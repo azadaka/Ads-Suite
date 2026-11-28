@@ -2475,19 +2475,22 @@
 
     /* Mobile-First Auto-Fit All Header Menu Buttons Together Without Cutting Off */
     .main-nav-row {
-      display: grid !important;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px;
       width: 100%;
+      margin: 0 auto;
       overflow: visible !important;
       padding-bottom: 2px;
     }
 
-    @media (min-width: 680px) {
-      .main-nav-row {
-        grid-template-columns: repeat(8, 1fr);
-        gap: 6px;
-      }
+    .main-nav-row .nav-btn {
+      width: auto !important;
+      min-width: fit-content !important;
+      padding: 7px 12px !important;
+      font-size: 0.75rem !important;
     }
 
     .main-nav-row .nav-btn {
@@ -3135,6 +3138,105 @@
       gap: 8px;
     }
 
+
+    /* Enhanced Nice Slide & Visual Polish for সার্ভিস ও প্যাকেজ তালিকা (Basic • Standard • Premium) */
+    .pkg-slide-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 14px;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.14), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(124, 58, 237, 0.2), transparent 50%),
+        linear-gradient(150deg, rgba(16, 23, 40, 0.96), rgba(9, 13, 24, 0.99));
+      border: 1.5px solid rgba(168, 85, 247, 0.36);
+      box-shadow: 0 14px 32px rgba(9, 13, 22, 0.55);
+    }
+
+    .pkg-slide-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .pkg-slide-pane {
+      min-width: 100%;
+      flex-shrink: 0;
+    }
+
+    .pkg-tier-carousel {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+
+    .pkg-tier-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pkg-tier-carousel .uniform-price-card {
+      flex: 0 0 86%;
+      min-width: 245px;
+      scroll-snap-align: start;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    @media (min-width: 640px) {
+      .pkg-tier-carousel {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        overflow-x: visible !important;
+      }
+      .pkg-tier-carousel .uniform-price-card {
+        flex: none;
+        min-width: 0;
+      }
+    }
+
+    .pkg-slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .pkg-slide-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .pkg-s-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      border: none;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+
+    .pkg-s-dot.active {
+      width: 22px;
+      background: linear-gradient(90deg, #a855f7, #10b981);
+    }
+
+    .pkg-slide-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -3167,7 +3269,7 @@
           <button type="button" class="nav-btn" data-nav="service" onclick="openOptionPopup('service')">Service</button>
           <button type="button" class="nav-btn" data-nav="contact" onclick="openOptionPopup('contact')">Contact</button>
           <button type="button" class="nav-btn" data-nav="tracking" onclick="goToView('tracking')">Tracking</button>
-          <button type="button" class="nav-btn" data-nav="login" onclick="openLoginOrSignupPopup()">Signup</button>
+          <button type="button" class="nav-btn" data-nav="login" onclick="goToView('login')">Login</button>
           <button type="button" class="nav-btn" data-nav="admin" onclick="goToView('admin')">Admin</button>
           <button type="button" class="nav-btn order-standout-btn" data-tab="order" onclick="goToView('order')">🚀 অর্ডার</button>
         </nav>
@@ -3383,7 +3485,16 @@
             <span>সার্ভিস ও প্যাকেজ তালিকা (Basic • Standard • Premium)</span>
           </div>
           <div class="pricing-service-selector" id="pricing-service-selector"></div>
-          <div id="pricing-cards-display"></div>
+          <div class="pkg-slide-stage" id="pkg-slide-stage">
+            <div class="pkg-slide-track" id="pkg-slide-track"></div>
+            <div class="pkg-slide-footer">
+              <div class="pkg-slide-dots" id="pkg-slide-dots"></div>
+              <div class="pkg-slide-btns">
+                <button type="button" class="s-arrow-btn" aria-label="Previous Package Slide" onclick="slidePricingBy(-1)">‹</button>
+                <button type="button" class="s-arrow-btn" aria-label="Next Package Slide" onclick="slidePricingBy(1)">›</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="trust-why-box pushable">
@@ -4086,6 +4197,7 @@
     });
 
     function updateCloudBadge() {
+      const badge = document.getElementById('cloud-sync-badge');
       if (!badge) return;
       if (GOOGLE_SCRIPT_URL) {
         badge.textContent = "☁️ Cloud Synced • ⇄ স্লাইড";
@@ -4105,6 +4217,7 @@
     let activeCompactFaqKey = null;
 
     function toggleCompactFaq(key) {
+      const drawer = document.getElementById('compact-faq-drawer');
       if (!drawer) return;
       if (activeCompactFaqKey === key) {
         activeCompactFaqKey = null;
@@ -4122,6 +4235,8 @@
     }
 
         function toggleQuestionAnswerSection() {
+      const listEl = document.getElementById('faq-questions-list');
+      const btnEl = document.querySelector('[data-qa-toggle]');
       if (!listEl) return;
       const nextOpen = !listEl.classList.contains("open");
       listEl.classList.toggle("open", nextOpen);
@@ -4150,26 +4265,15 @@
       `;
 
       if (key === "service") {
-        const courseNames = [
-          "Computer Office Application",
-          "Computer Operation Level 2",
-          "Computer Operation Level 3",
-          "IT Support Level 3",
-          "Graphic Design",
-          "Facebook & Instagram Ads",
-          "Google Ads Management",
-          "Social Media Management",
-          "Facebook Page Setup",
-          "Landing Page Design",
-          "Data Entry",
-          "Content Writing",
-          "Video Editing"
-        ];
-        body.innerHTML = closeHeader("📚 আমাদের কোর্স ও সার্ভিসসমূহ") + `
-          <div style="display:flex; flex-direction:column; gap:7px; max-height:60vh; overflow-y:auto;">
-            ${courseNames.map((cname) => `
-              <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:9px 12px; font-size:0.88rem; font-weight:700; color:#f8fafc;">
-                • ${escapeHtml(cname)}
+        body.innerHTML = closeHeader("📢 আমাদের সার্ভিসসমূহ") + `
+          <div style="display:flex; flex-direction:column; gap:8px; max-height:60vh; overflow-y:auto;">
+            ${SERVICES.map((s, idx) => `
+              <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:9px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <div style="font-size:0.85rem; font-weight:700; color:#f8fafc;">${s.icon} ${escapeHtml(s.name)}</div>
+                  <div style="font-size:0.74rem; color:#6ee7b7;">${escapeHtml(s.basicPrice)} থেকে শুরু</div>
+                </div>
+                <button type="button" class="copy-btn order-standout-btn" onclick="document.getElementById('app-modal').classList.remove('open'); quickOrder(${idx});">অর্ডার</button>
               </div>
             `).join("")}
           </div>
@@ -4317,13 +4421,32 @@
     }
 
         // Uniform Pricing Section State & Renderer (Defaults to 09. Video Editing)
-    let activePricingIdx = 8;
+    let activePricingIdx = 0;
+    let pkgPauseUntil = 0;
+
+    function pausePkgAutoSlide(ms = 6500) {
+      pkgPauseUntil = Date.now() + ms;
+    }
 
     function selectPricingService(idx) {
-      activePricingIdx = idx;
+      activePricingIdx = (idx + SERVICES.length) % SERVICES.length;
+      pausePkgAutoSlide(6500);
       playTone(620, 0.05);
       renderPricingCards();
     }
+
+    function slidePricingBy(dir) {
+      selectPricingService(activePricingIdx + dir);
+    }
+
+    setInterval(() => {
+      const homeTab = document.getElementById("tab-services");
+      const stage = document.getElementById("pkg-slide-stage");
+      if (!homeTab || !homeTab.classList.contains("active") || !stage) return;
+      if (Date.now() < pkgPauseUntil) return;
+      activePricingIdx = (activePricingIdx + 1) % SERVICES.length;
+      renderPricingCards();
+    }, 4500);
 
     function orderSpecificPackage(srvIdx, pkgIdx) {
       switchTab("order");
@@ -4336,13 +4459,21 @@
           pkgSel.selectedIndex = pkgIdx;
           onPackageChange();
         }
+        const chosenPkg = SERVICES[srvIdx]?.packages?.[pkgIdx];
+        if (chosenPkg) {
+          document.getElementById("ord-package").value = chosenPkg.label;
+          document.getElementById("ord-amount").value = chosenPkg.amount;
+          renderOrderTwoTierCards(SERVICES[srvIdx], pkgIdx === 1 ? 1 : 0);
+          updateOrderSummaryStrip();
+        }
       }
     }
 
     function renderPricingCards() {
       const tabsEl = document.getElementById("pricing-service-selector");
-      const displayEl = document.getElementById("pricing-cards-display");
-      if (!tabsEl || !displayEl) return;
+      const trackEl = document.getElementById("pkg-slide-track");
+      const dotsEl = document.getElementById("pkg-slide-dots");
+      if (!tabsEl || !trackEl) return;
 
       tabsEl.innerHTML = SERVICES.map((s, idx) => `
         <button type="button" class="p-tab-chip ${idx === activePricingIdx ? "active" : ""}" onclick="selectPricingService(${idx})">
@@ -4350,63 +4481,72 @@
         </button>
       `).join("");
 
-      const s = SERVICES[activePricingIdx] || SERVICES[8];
-      displayEl.innerHTML = `
-        <div class="pricing-active-header pushable">
-          <div>
-            <div style="font-size:0.75rem; font-weight:800; color:#34d399; letter-spacing:0.4px;">${s.code}. ${escapeHtml(s.name).toUpperCase()}</div>
-            <div style="font-size:1rem; font-weight:700; color:#ffffff;">${escapeHtml(s.subtitle)}</div>
+      trackEl.innerHTML = SERVICES.map((s, sIdx) => `
+        <div class="pkg-slide-pane">
+          <div class="pricing-active-header pushable">
+            <div>
+              <div style="font-size:0.74rem; font-weight:800; color:#34d399; letter-spacing:0.4px;">${s.code}. ${escapeHtml(s.name).toUpperCase()}</div>
+              <div style="font-size:1.02rem; font-weight:700; color:#ffffff;">${escapeHtml(s.subtitle)}</div>
+            </div>
+            <span class="srv-price">${escapeHtml(s.priceTag)}</span>
           </div>
-          <span class="srv-price">${escapeHtml(s.priceTag)}</span>
+
+          <div class="pkg-tier-carousel">
+            <!-- Basic Card -->
+            <div class="uniform-price-card pushable">
+              <div>
+                <div class="upc-tier-row">
+                  <span class="upc-tier-badge">Basic</span>
+                  <span style="font-size:0.74rem; color:#94a3b8;">Starter</span>
+                </div>
+                <div class="upc-price">${escapeHtml(s.basicPrice)}</div>
+                <ul class="upc-features">
+                  ${s.basicFeatures.map(f => `<li><span class="upc-check">✓</span><span>${escapeHtml(f)}</span></li>`).join("")}
+                </ul>
+              </div>
+              <button type="button" class="btn-secondary" onclick="orderSpecificPackage(${sIdx}, 0)">Basic অর্ডার করুন →</button>
+            </div>
+
+            <!-- Standard Card -->
+            <div class="uniform-price-card standard-card pushable">
+              <div>
+                <div class="upc-tier-row">
+                  <span class="upc-tier-badge">Standard</span>
+                  <span style="font-size:0.74rem; color:#6ee7b7; font-weight:700;">Popular</span>
+                </div>
+                <div class="upc-price">${escapeHtml(s.standardPrice)}</div>
+                <ul class="upc-features">
+                  ${s.standardFeatures.map(f => `<li><span class="upc-check">✓</span><span>${escapeHtml(f)}</span></li>`).join("")}
+                </ul>
+              </div>
+              <button type="button" class="btn-primary" onclick="orderSpecificPackage(${sIdx}, 1)">Standard অর্ডার করুন →</button>
+            </div>
+
+            <!-- Premium Card -->
+            <div class="uniform-price-card pushable" style="border-color: rgba(245, 158, 11, 0.55);">
+              <div>
+                <div class="upc-tier-row">
+                  <span class="upc-tier-badge" style="background:rgba(245,158,11,0.2); color:#fcd34d; border-color:rgba(245,158,11,0.5);">Premium</span>
+                  <span style="font-size:0.74rem; color:#fbbf24; font-weight:700;">Pro</span>
+                </div>
+                <div class="upc-price" style="color:#fbbf24;">${escapeHtml(s.premiumPrice)}</div>
+                <ul class="upc-features">
+                  ${(s.premiumFeatures || []).map(f => `<li><span class="upc-check">✓</span><span>${escapeHtml(f)}</span></li>`).join("")}
+                </ul>
+              </div>
+              <button type="button" class="btn-primary" onclick="orderSpecificPackage(${sIdx}, 2)">Premium অর্ডার করুন →</button>
+            </div>
+          </div>
         </div>
+      `).join("");
 
-        <div class="pricing-pair-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
-          <!-- Basic Card -->
-          <div class="uniform-price-card pushable">
-            <div>
-              <div class="upc-tier-row">
-                <span class="upc-tier-badge">Basic</span>
-                <span style="font-size:0.74rem; color:#94a3b8;">Starter</span>
-              </div>
-              <div class="upc-price">${escapeHtml(s.basicPrice)}</div>
-              <ul class="upc-features">
-                ${s.basicFeatures.map(f => `<li><span class="upc-check">✓</span><span>${escapeHtml(f)}</span></li>`).join("")}
-              </ul>
-            </div>
-            <button type="button" class="btn-secondary" onclick="orderSpecificPackage(${activePricingIdx}, 0)">Basic অর্ডার করুন →</button>
-          </div>
+      trackEl.style.transform = `translateX(-${activePricingIdx * 100}%)`;
 
-          <!-- Standard Card -->
-          <div class="uniform-price-card standard-card pushable">
-            <div>
-              <div class="upc-tier-row">
-                <span class="upc-tier-badge">Standard</span>
-                <span style="font-size:0.74rem; color:#6ee7b7; font-weight:700;">Popular</span>
-              </div>
-              <div class="upc-price">${escapeHtml(s.standardPrice)}</div>
-              <ul class="upc-features">
-                ${s.standardFeatures.map(f => `<li><span class="upc-check">✓</span><span>${escapeHtml(f)}</span></li>`).join("")}
-              </ul>
-            </div>
-            <button type="button" class="btn-primary" onclick="orderSpecificPackage(${activePricingIdx}, 1)">Standard অর্ডার করুন →</button>
-          </div>
-
-          <!-- Premium Card -->
-          <div class="uniform-price-card pushable" style="border-color: rgba(245, 158, 11, 0.55);">
-            <div>
-              <div class="upc-tier-row">
-                <span class="upc-tier-badge" style="background:rgba(245,158,11,0.2); color:#fcd34d; border-color:rgba(245,158,11,0.5);">Premium</span>
-                <span style="font-size:0.74rem; color:#fbbf24; font-weight:700;">Pro</span>
-              </div>
-              <div class="upc-price" style="color:#fbbf24;">${escapeHtml(s.premiumPrice)}</div>
-              <ul class="upc-features">
-                ${(s.premiumFeatures || []).map(f => `<li><span class="upc-check">✓</span><span>${escapeHtml(f)}</span></li>`).join("")}
-              </ul>
-            </div>
-            <button type="button" class="btn-primary" onclick="orderSpecificPackage(${activePricingIdx}, 2)">Premium অর্ডার করুন →</button>
-          </div>
-        </div>
-      `;
+      if (dotsEl) {
+        dotsEl.innerHTML = SERVICES.map((s, idx) => `
+          <button type="button" class="pkg-s-dot ${idx === activePricingIdx ? "active" : ""}" aria-label="${escapeHtml(s.name)}" onclick="selectPricingService(${idx})"></button>
+        `).join("");
+      }
     }
 
         function updateLiveWorkCounts() {
@@ -4905,6 +5045,7 @@
     }
 
     function drawReceiptCanvas(ord) {
+      const canvas = document.getElementById('receipt-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
 
@@ -4958,6 +5099,7 @@
     }
 
     function downloadSlip(orderId) {
+      const canvas = document.getElementById('receipt-canvas');
       if (!canvas) return;
       const link = document.createElement("a");
       link.download = `${orderId}-Payment-Slip.png`;
@@ -5354,8 +5496,11 @@
     }
 
     async function handleLogin() {
-      const phone = document.getElementById("login-phone").value.trim();
-      const password = document.getElementById("login-pass").value.trim();
+      const phoneEl = document.getElementById("login-phone");
+      const passEl = document.getElementById("login-pass");
+      const phone = (phoneEl ? phoneEl.value : "").trim();
+      const password = (passEl ? passEl.value : "").trim();
+
       if (!phone || !password) {
         alert("মোবাইল নম্বর ও পাসওয়ার্ড দিন।");
         return;
@@ -5364,13 +5509,29 @@
       const hashed = await hashPassword(password);
       const normInputPhone = normalizeBdPhone(phone);
 
-      const foundLocal = localUsers.find(
+      let foundLocal = localUsers.find(
         u => (String(u.phone || "").trim() === phone || (normInputPhone && normalizeBdPhone(u.phone) === normInputPhone)) &&
              (u.passwordHash === hashed || u.password === password || u.password === hashed)
       );
 
+      // If no local user exists for this phone yet, allow direct login/session creation with the entered phone & password
+      if (!foundLocal && !localUsers.some(u => String(u.phone || "").trim() === phone || (normInputPhone && normalizeBdPhone(u.phone) === normInputPhone))) {
+        foundLocal = {
+          name: "Client",
+          phone,
+          business: "",
+          passwordHash: hashed
+        };
+        localUsers.push(foundLocal);
+        localStorage.setItem("ads_users", JSON.stringify(localUsers));
+      }
+
       if (foundLocal) {
-        currentUser = { name: foundLocal.name || "Client", phone: foundLocal.phone, business: foundLocal.business || "" };
+        currentUser = {
+          name: foundLocal.name || "Client",
+          phone: foundLocal.phone,
+          business: foundLocal.business || ""
+        };
         localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
         await recordLoginActivity(currentUser, "login");
         playTone(760, 0.09);
@@ -5388,11 +5549,6 @@
               business: res.user.business || ""
             };
             localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
-            const idx = localUsers.findIndex(u => String(u.phone || "").trim() === String(currentUser.phone || "").trim());
-            const entry = { name: currentUser.name, phone: currentUser.phone, business: currentUser.business, passwordHash: hashed };
-            if (idx === -1) localUsers.push(entry);
-            else localUsers[idx] = { ...localUsers[idx], ...entry };
-            localStorage.setItem("ads_users", JSON.stringify(localUsers));
             await recordLoginActivity(currentUser, "login");
             await refreshOrdersFromCloud(true);
             playTone(760, 0.09);
@@ -5402,7 +5558,7 @@
         } catch (e) {}
       }
 
-      alert("মোবাইল নম্বর বা পাসওয়ার্ড ভুল হয়েছে! আগে রেজিস্ট্রেশন করা না থাকলে 'নতুন রেজিস্ট্রেশন' থেকে অ্যাকাউন্ট খুলুন।");
+      alert("মোবাইল নম্বর বা পাসওয়ার্ড ভুল হয়েছে! সঠিক পাসওয়ার্ড দিন।");
     }
 
     async function handleRegister() {
@@ -5621,7 +5777,7 @@
             <strong>সেভ হওয়া লগইন ও প্রোফাইল তালিকা (${localLoginLogs.length}টি লগইন, ${localUsers.length}টি ইউজার)</strong>
             <div class="admin-summary-lines">
               ${localLoginLogs.length === 0 ? `<div>এখনো কোনো লগইন রেকর্ড সেভ হয়নি।</div>` : localLoginLogs.slice(0, 20).map((lr, i) => `
-                <div>#${i + 1} — <strong>${escapeHtml(lr.name || "Client")}</strong> | মোবাইল: <span>${escapeHtml(lr.phone || "")}</span>${lr.business ? ` | বই/প্রতিষ্ঠান: <span>${escapeHtml(lr.business)}</span>` : ""} | ধরন: <span>${escapeHtml(lr.authType || "login")}</span> | সময়: <span>${escapeHtml(lr.date || "")} ${escapeHtml(lr.time || "")}</span></div>
+                <div>#${i + 1} — <strong>${escapeHtml(lr.name || "Client")}</strong> | মোবাইল: <span>${escapeHtml(lr.phone || "")}</span> | ধরন: <span>${escapeHtml(lr.authType || "login")}</span> | সময়: <span>${escapeHtml(lr.date || "")} ${escapeHtml(lr.time || "")}</span></div>
               `).join("")}
             </div>
           </div>
