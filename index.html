@@ -3528,6 +3528,23 @@
       }
     }
 
+
+    /* ONLY fix the circled package slide box on mobile */
+    @media (max-width: 767px) {
+      #sec-all-packages .pkg-slide-pane {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+      }
+
+      #sec-all-packages .pkg-tier-carousel {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        padding-right: 4px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
