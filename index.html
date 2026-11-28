@@ -4599,12 +4599,12 @@
       const phone = document.getElementById("ord-phone").value.trim();
       const pass = document.getElementById("ord-password").value.trim();
 
-      if (!name || !/^01[3-9]\d{8}$/.test(phone)) {
-        alert("অনুগ্রহ করে আপনার নাম ও সঠিক ১১ সংখ্যার মোবাইল নম্বর (01XXXXXXXXX) দিন।");
+      if (!name || !phone) {
+        alert("অনুগ্রহ করে আপনার নাম ও নম্বর দিন।");
         return;
       }
-      if (!currentUser && pass.length < 4) {
-        alert("আপনার কাজের ডেমো প্রাইভেট রাখতে কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড দিন।");
+      if (!currentUser && !pass) {
+        alert("অনুগ্রহ করে একটি পাসওয়ার্ড দিন।");
         return;
       }
       playTone(720, 0.07);
@@ -4904,8 +4904,8 @@
 
     function sendPhoneVerifyCode() {
       const phone = (document.getElementById("rec-phone")?.value || "").trim();
-      if (!/^01[3-9]\d{8}$/.test(phone)) {
-        alert("আগে সঠিক ১১ সংখ্যার মোবাইল নম্বর (01XXXXXXXXX) দিন।");
+      if (!phone) {
+        alert("আগে আপনার নম্বর দিন।");
         return;
       }
       generatedVerifyCode = String(Math.floor(1000 + Math.random() * 9000));
@@ -4923,16 +4923,16 @@
       const codeInput = (document.getElementById("rec-code")?.value || "").trim();
       const newPass = (document.getElementById("rec-new-pass")?.value || "").trim();
 
-      if (!/^01[3-9]\d{8}$/.test(phone)) {
-        alert("সঠিক মোবাইল নম্বর (01XXXXXXXXX) দিন।");
+      if (!phone) {
+        alert("আপনার নম্বর দিন।");
         return;
       }
       if (!generatedVerifyCode || codeInput !== generatedVerifyCode) {
         alert("আগে 'কোড পাঠান'-এ ক্লিক করে সঠিক ভেরিফিকেশন কোড মিলিয়ে নিন।");
         return;
       }
-      if (newPass.length < 4) {
-        alert("কমপক্ষে ৪ সংখ্যার নতুন পাসওয়ার্ড দিন।");
+      if (!newPass) {
+        alert("নতুন পাসওয়ার্ড দিন।");
         return;
       }
 
@@ -5270,6 +5270,10 @@
       }
     }
 
+    function normalizeBdPhone(raw) {
+      return String(raw || "").replace(/\D/g, "").replace(/^88/, "").replace(/^0+/, "");
+    }
+
     async function handleLogin() {
       const phone = document.getElementById("login-phone").value.trim();
       const password = document.getElementById("login-pass").value.trim();
@@ -5279,10 +5283,11 @@
       }
 
       const hashed = await hashPassword(password);
+      const normInputPhone = normalizeBdPhone(phone);
 
       if (GOOGLE_SCRIPT_URL) {
         try {
-          const res = await callCloudApi({ action: "login", phone, password: hashed });
+          const res = await callCloudApi({ action: "login", phone, password: hashed, plainPassword: password });
           if (res && res.status === "success") {
             currentUser = res.user;
             localStorage.setItem("ads_current_user", JSON.stringify(currentUser));
@@ -5292,14 +5297,15 @@
             switchTab("tracking");
             return;
           } else if (res && res.status === "error") {
-            alert(res.message || "মোবাইল নম্বর বা পাসওয়ার্ড ভুল হয়েছে!");
+            alert(res.message || "ভুল ফোন নম্বর বা পাসওয়ার্ড!");
             return;
           }
         } catch (e) {}
       }
 
       const found = localUsers.find(
-        u => u.phone === phone && (u.passwordHash === hashed || u.password === password)
+        u => (String(u.phone || "").trim() === phone || (normInputPhone && normalizeBdPhone(u.phone) === normInputPhone)) &&
+             (u.passwordHash === hashed || u.password === password || u.password === hashed)
       );
       if (found) {
         currentUser = { name: found.name, phone: found.phone, business: found.business };
@@ -5318,8 +5324,8 @@
       const business = document.getElementById("reg-biz").value.trim();
       const password = document.getElementById("reg-pass").value.trim();
 
-      if (!name || !/^01[3-9]\d{8}$/.test(phone) || password.length < 4) {
-        alert("সঠিক নাম, ১১ সংখ্যার মোবাইল নম্বর (01XXXXXXXXX) এবং কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড দিন।");
+      if (!name || !phone || !password) {
+        alert("অনুগ্রহ করে নাম, নম্বর ও পাসওয়ার্ড দিন।");
         return;
       }
 
